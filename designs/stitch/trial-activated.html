@@ -1,0 +1,233 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8f9fb;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .confetti-container {
+            perspective: 1000px;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 16px;
+            background: #2F5AF3;
+            opacity: 0;
+            border-radius: 2px;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(50vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-high": "#e7e8ea",
+                        "primary-container": "#2f5af3",
+                        "on-surface-variant": "#434655",
+                        "status-final": "#22C55E",
+                        "secondary-fixed-dim": "#c6c6cd",
+                        "on-primary-fixed-variant": "#0036bc",
+                        "primary-fixed": "#dde1ff",
+                        "inverse-on-surface": "#f0f1f3",
+                        "secondary-fixed": "#e2e2e9",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-surface": "#191c1e",
+                        "secondary-container": "#dfdfe6",
+                        "surface-variant": "#e1e2e4",
+                        "on-tertiary-container": "#ffe7df",
+                        "on-secondary-container": "#616268",
+                        "surface-dim": "#d9dadc",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "status-shared": "#2F5AF3",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#bc4100",
+                        "inverse-primary": "#b8c3ff",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-primary-fixed": "#001355",
+                        "surface-container": "#edeef0",
+                        "on-primary-container": "#e8eaff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "outline": "#747687",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "background": "#f8f9fb",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "status-draft": "#E2E8F0",
+                        "outline-variant": "#c4c5d8",
+                        "on-tertiary-fixed": "#380d00",
+                        "ink-subtle": "#64748B",
+                        "secondary": "#5d5e64",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#1a1b21",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fb",
+                        "tertiary": "#933100",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#FFFFFF",
+                        "surface-tint": "#1c4de7",
+                        "primary": "#003fd7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#45474c",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "screen-gutter": "16px",
+                        "stack-gap-sm": "8px",
+                        "stack-gap-md": "16px",
+                        "stack-gap-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background overflow-hidden">
+<!-- Success Animation Container -->
+<div class="fixed inset-0 pointer-events-none z-50" id="confetti-anchor"></div>
+<main class="relative min-h-screen flex flex-col px-screen-gutter pt-12 pb-10 max-w-[375px] mx-auto overflow-y-auto">
+<!-- Illustration/Icon Header -->
+<div class="flex flex-col items-center justify-center mt-8 mb-10">
+<div class="relative">
+<!-- Checkmark Pulse Effect -->
+
+<div class="relative w-24 h-24 rounded-full flex items-center justify-center shadow-lg"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Logo" class="w-16 h-16 object-contain"></div>
+</div>
+<div class="mt-12 text-center">
+<h1 class="font-display-lg text-display-lg text-on-surface px-4">Your 30-day Pro trial is active!</h1>
+</div>
+</div>
+<!-- Success Content Card -->
+<div class="bg-surface rounded-[20px] p-card-padding shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-outline-variant/30 flex-grow">
+<div class="space-y-6">
+<p class="font-body-lg text-on-surface-variant text-center opacity-80 mb-4">You've unlocked the full potential of Docevo. Start crafting professional documents with zero limits.</p>
+<!-- Feature List -->
+<ul class="space-y-4">
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[16px]">bolt</span>
+</div>
+<span class="font-body-md text-on-surface">Unlimited smart templates</span>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[16px]">groups</span>
+</div>
+<span class="font-body-md text-on-surface">Real-time team collaboration</span>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[16px]">cloud_done</span>
+</div>
+<span class="font-body-md text-on-surface">Advanced cloud synchronization</span>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[16px]">security</span>
+</div>
+<span class="font-body-md text-on-surface">Enterprise-grade security vault</span>
+</li>
+</ul>
+<!-- Date Badge -->
+<div class="mt-8 flex justify-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-full border border-outline-variant/50">
+<span class="material-symbols-outlined text-ink-subtle text-[18px]">calendar_today</span>
+<span class="font-label-md text-on-surface-variant">Trial ends 12 Jul 2026</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Action -->
+<div class="mt-auto pt-10">
+<button class="w-full h-[50px] bg-[#2F5AF3] text-white rounded-xl font-semibold flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-md hover:bg-primary" onclick="window.location.reload()">
+                Go to Dashboard
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<p class="text-center font-label-sm text-ink-subtle mt-4">
+                No credit card charged until your trial ends.
+            </p>
+</div>
+</main>
+<script>
+        function createConfetti() {
+            const container = document.getElementById('confetti-anchor');
+            const colors = ['#2F5AF3', '#22C55E', '#FFB59A', '#1C4DE7', '#F0F1F3'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                
+                const left = Math.random() * 100 + 'vw';
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const delay = Math.random() * 2 + 's';
+                const duration = Math.random() * 3 + 2 + 's';
+                
+                confetti.style.left = left;
+                confetti.style.backgroundColor = color;
+                confetti.style.animation = `confetti-fall ${duration} linear ${delay} forwards`;
+                
+                container.appendChild(confetti);
+                
+                // Cleanup
+                setTimeout(() => {
+                    confetti.remove();
+                }, (parseFloat(delay) + parseFloat(duration)) * 1000);
+            }
+        }
+
+        // Run confetti on load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(createConfetti, 300);
+            // Repeat once for effect
+            setTimeout(createConfetti, 1200);
+        });
+    </script>
+
+
+
+
+</body></html>

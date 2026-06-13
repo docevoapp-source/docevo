@@ -1,0 +1,319 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Docevo - Theme Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#dde1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e7e8ea",
+                    "on-error": "#ffffff",
+                    "background": "#f8f9fb",
+                    "surface-dim": "#d9dadc",
+                    "on-tertiary-container": "#ffe7df",
+                    "secondary-fixed": "#e2e2e9",
+                    "on-secondary-container": "#616268",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-primary-fixed": "#001355",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-tertiary-fixed": "#380d00",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-bright": "#f8f9fb",
+                    "inverse-on-surface": "#f0f1f3",
+                    "surface-variant": "#e1e2e4",
+                    "outline": "#747687",
+                    "surface-tint": "#1c4de7",
+                    "on-primary-fixed-variant": "#0036bc",
+                    "secondary-container": "#dfdfe6",
+                    "outline-variant": "#c4c5d8",
+                    "secondary-fixed-dim": "#c6c6cd",
+                    "tertiary": "#933100",
+                    "on-secondary-fixed": "#1a1b21",
+                    "status-shared": "#2F5AF3",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeef0",
+                    "on-background": "#191c1e",
+                    "tertiary-container": "#bc4100",
+                    "primary-container": "#2f5af3",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#45474c",
+                    "surface-container-low": "#f3f4f6",
+                    "status-final": "#22C55E",
+                    "on-surface-variant": "#434655",
+                    "status-draft": "#E2E8F0",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#5d5e64",
+                    "surface": "#FFFFFF",
+                    "on-primary-container": "#e8eaff",
+                    "primary-fixed-dim": "#b8c3ff",
+                    "error-container": "#ffdad6",
+                    "ink-subtle": "#64748B",
+                    "on-surface": "#191c1e",
+                    "inverse-primary": "#b8c3ff",
+                    "primary": "#003fd7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-gap-sm": "8px",
+                    "card-padding": "20px",
+                    "stack-gap-md": "16px",
+                    "stack-gap-lg": "24px",
+                    "screen-gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .theme-card-shadow { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.02), 0 4px 6px -2px rgba(0, 0, 0, 0.01); }
+        .active-theme-border { border: 2px solid #003fd7; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-background fixed top-0 w-full z-50 flex justify-between items-center px-screen-gutter h-16 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="p-2 transition-colors duration-200 hover:bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Docevo Logo" class="h-8 w-8 object-contain"><h1 class="font-headline-md text-headline-md text-primary">Docevo</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 transition-colors duration-200 hover:bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-screen-gutter max-w-2xl mx-auto pt-24">
+<div class="mb-8">
+<p class="font-body-md text-ink-subtle">Select a preset look for your documents. Changes apply instantly to all your active projects.</p>
+</div>
+<!-- Theme Grid -->
+<div class="grid grid-cols-2 gap-stack-md pb-12">
+<!-- Theme: Royal (Active) -->
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[3/4] rounded-xl overflow-hidden active-theme-border bg-white theme-card-shadow transition-transform duration-200 group-active:scale-95 flex flex-col p-4 border border-outline-variant">
+<div class="h-2 w-12 bg-primary rounded-full mb-4"></div>
+<div class="space-y-2">
+<div class="h-1 w-full bg-surface-container rounded-full"></div>
+<div class="h-1 w-5/6 bg-surface-container rounded-full"></div>
+<div class="h-1 w-4/6 bg-surface-container rounded-full"></div>
+</div>
+<div class="mt-auto flex justify-end">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center px-1">
+<span class="font-label-md text-on-surface">Royal</span>
+<span class="font-label-sm text-primary">Selected</span>
+</div>
+</div>
+<!-- Theme: Ivory -->
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[3/4] rounded-xl overflow-hidden bg-white theme-card-shadow transition-transform duration-200 group-active:scale-95 flex flex-col p-4 border border-outline-variant hover:border-primary/30">
+<div class="h-2 w-12 bg-[#FDFCF0] border border-[#E5E2C9] rounded-full mb-4"></div>
+<div class="space-y-2">
+<div class="h-1 w-full bg-[#FDFCF0] rounded-full"></div>
+<div class="h-1 w-5/6 bg-[#FDFCF0] rounded-full"></div>
+</div>
+<div class="mt-auto flex justify-end">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-outline text-[18px]">add</span>
+</div>
+</div>
+</div>
+<span class="font-label-md text-on-surface px-1">Ivory</span>
+</div>
+<!-- Theme: Slate -->
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[3/4] rounded-xl overflow-hidden bg-white theme-card-shadow transition-transform duration-200 group-active:scale-95 flex flex-col p-4 border border-outline-variant hover:border-primary/30">
+<div class="h-2 w-12 bg-[#475569] rounded-full mb-4"></div>
+<div class="space-y-2">
+<div class="h-1 w-full bg-surface-container rounded-full"></div>
+<div class="h-1 w-4/6 bg-surface-container rounded-full"></div>
+</div>
+<div class="mt-auto flex justify-end">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-outline text-[18px]">add</span>
+</div>
+</div>
+</div>
+<span class="font-label-md text-on-surface px-1">Slate</span>
+</div>
+<!-- Theme: Midnight -->
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[3/4] rounded-xl overflow-hidden bg-[#1A1C1E] theme-card-shadow transition-transform duration-200 group-active:scale-95 flex flex-col p-4 border border-[#2E3132] hover:border-primary/30">
+<div class="h-2 w-12 bg-primary-fixed-dim rounded-full mb-4"></div>
+<div class="space-y-2">
+<div class="h-1 w-full bg-on-surface-variant/20 rounded-full"></div>
+<div class="h-1 w-3/4 bg-on-surface-variant/20 rounded-full"></div>
+</div>
+<div class="mt-auto flex justify-end">
+<div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white/60 text-[18px]">add</span>
+</div>
+</div>
+</div>
+<span class="font-label-md text-on-surface px-1">Midnight</span>
+</div>
+<!-- Theme: Clean -->
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[3/4] rounded-xl overflow-hidden bg-white theme-card-shadow transition-transform duration-200 group-active:scale-95 flex flex-col p-4 border border-outline-variant hover:border-primary/30">
+<div class="h-2 w-12 bg-on-surface rounded-full mb-4"></div>
+<div class="space-y-2">
+<div class="h-1 w-full bg-surface-container rounded-full"></div>
+<div class="h-1 w-full bg-surface-container rounded-full"></div>
+<div class="h-1 w-full bg-surface-container rounded-full"></div>
+</div>
+<div class="mt-auto flex justify-end">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-outline text-[18px]">add</span>
+</div>
+</div>
+</div>
+<span class="font-label-md text-on-surface px-1">Clean</span>
+</div>
+<!-- Theme: Modern -->
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[3/4] rounded-xl overflow-hidden bg-white theme-card-shadow transition-transform duration-200 group-active:scale-95 flex flex-col p-4 border border-outline-variant hover:border-primary/30">
+<div class="h-2 w-12 bg-status-shared rounded-full mb-4"></div>
+<div class="grid grid-cols-2 gap-1 mb-2">
+<div class="h-6 w-full bg-surface-container-low rounded-lg"></div>
+<div class="h-6 w-full bg-surface-container-low rounded-lg"></div>
+</div>
+<div class="h-1 w-full bg-surface-container rounded-full"></div>
+<div class="mt-auto flex justify-end">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-outline text-[18px]">add</span>
+</div>
+</div>
+</div>
+<span class="font-label-md text-on-surface px-1">Modern</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 h-20 bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.02)]">
+<button class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80 transition-transform duration-150 active:scale-95">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80 transition-transform duration-150 active:scale-95">
+<span class="material-symbols-outlined mb-1">description</span>
+<span class="font-label-sm text-label-sm">Docs</span>
+</button>
+<!-- FAB -->
+<button class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center -translate-y-6 shadow-lg transition-transform duration-150 active:scale-90">
+<span class="material-symbols-outlined text-white text-3xl">add</span>
+</button>
+<button class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80 transition-transform duration-150 active:scale-95">
+<span class="material-symbols-outlined mb-1">style</span>
+<span class="font-label-sm text-label-sm">Templates</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary hover:opacity-80 transition-transform duration-150 active:scale-95">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for theme selection
+        document.querySelectorAll('.aspect-\\[3\\/4\\]').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove active classes from all
+                document.querySelectorAll('.aspect-\\[3\\/4\\]').forEach(c => {
+                    c.classList.remove('active-theme-border');
+                    const checkContainer = c.querySelector('.bg-primary');
+                    if (checkContainer) {
+                        checkContainer.classList.replace('bg-primary', 'bg-surface-container');
+                        checkContainer.classList.add('opacity-0');
+                        checkContainer.querySelector('span').textContent = 'add';
+                        checkContainer.querySelector('span').style.fontVariationSettings = "'FILL' 0";
+                    }
+                    
+                    const labelSpan = c.parentElement.querySelector('.text-primary');
+                    if (labelSpan) labelSpan.remove();
+                });
+
+                // Add active classes to clicked
+                this.classList.add('active-theme-border');
+                const btn = this.querySelector('.mt-auto div');
+                btn.classList.replace('bg-surface-container', 'bg-primary');
+                btn.classList.remove('opacity-0');
+                btn.querySelector('span').textContent = 'check';
+                btn.querySelector('span').style.fontVariationSettings = "'FILL' 1";
+
+                // Add "Selected" label
+                const labelContainer = this.parentElement.querySelector('.flex') || this.parentElement;
+                if (!labelContainer.querySelector('.text-primary')) {
+                    const selectedLabel = document.createElement('span');
+                    selectedLabel.className = 'font-label-sm text-primary';
+                    selectedLabel.textContent = 'Selected';
+                    
+                    // Handle structure differences between cards
+                    if (labelContainer.classList.contains('flex')) {
+                        labelContainer.appendChild(selectedLabel);
+                    } else {
+                        const newFlex = document.createElement('div');
+                        newFlex.className = 'flex justify-between items-center px-1';
+                        const existingSpan = labelContainer.querySelector('.font-label-md');
+                        newFlex.appendChild(existingSpan);
+                        newFlex.appendChild(selectedLabel);
+                        labelContainer.appendChild(newFlex);
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+
+
+
+</body></html>

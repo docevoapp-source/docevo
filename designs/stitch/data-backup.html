@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>DocCraft | Data &amp; Backup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#dde1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e7e8ea",
+                    "on-error": "#ffffff",
+                    "background": "#f8f9fb",
+                    "surface-dim": "#d9dadc",
+                    "on-tertiary-container": "#ffe7df",
+                    "secondary-fixed": "#e2e2e9",
+                    "on-secondary-container": "#616268",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-primary-fixed": "#001355",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-tertiary-fixed": "#380d00",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-bright": "#f8f9fb",
+                    "inverse-on-surface": "#f0f1f3",
+                    "surface-variant": "#e1e2e4",
+                    "outline": "#747687",
+                    "surface-tint": "#1c4de7",
+                    "on-primary-fixed-variant": "#0036bc",
+                    "secondary-container": "#dfdfe6",
+                    "outline-variant": "#c4c5d8",
+                    "secondary-fixed-dim": "#c6c6cd",
+                    "tertiary": "#933100",
+                    "on-secondary-fixed": "#1a1b21",
+                    "status-shared": "#2F5AF3",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeef0",
+                    "on-background": "#191c1e",
+                    "tertiary-container": "#bc4100",
+                    "primary-container": "#2f5af3",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#45474c",
+                    "surface-container-low": "#f3f4f6",
+                    "status-final": "#22C55E",
+                    "on-surface-variant": "#434655",
+                    "status-draft": "#E2E8F0",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#5d5e64",
+                    "surface": "#FFFFFF",
+                    "on-primary-container": "#e8eaff",
+                    "primary-fixed-dim": "#b8c3ff",
+                    "error-container": "#ffdad6",
+                    "ink-subtle": "#64748B",
+                    "on-surface": "#191c1e",
+                    "inverse-primary": "#b8c3ff",
+                    "primary": "#003fd7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-gap-sm": "8px",
+                    "card-padding": "20px",
+                    "stack-gap-md": "16px",
+                    "stack-gap-lg": "24px",
+                    "screen-gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fb;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .soft-card {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border-radius: 14px;
+            border: 1px solid #E2E8F0;
+        }
+        .active-scale:active {
+            transform: scale(0.98);
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 20px -2px rgba(47, 90, 243, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="bg-background fixed top-0 left-0 right-0 z-50 flex justify-between items-center w-full px-screen-gutter h-16">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="h-8 w-auto flex items-center">https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-screen-gutter max-w-2xl mx-auto space-y-6">
+<!-- Header Section -->
+<section class="space-y-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Management</h2>
+<p class="font-body-md text-body-md text-ink-subtle">Control your document ecosystem and ensure your data remains secure and portable.</p>
+</section>
+<!-- Storage Status Card -->
+<section class="soft-card p-card-padding space-y-4">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="font-label-md text-label-md text-ink-subtle uppercase">Cloud Storage</span>
+<div class="font-display-lg text-display-lg text-on-surface">12.4 <span class="text-headline-sm">GB</span></div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-primary">82% Used</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000 ease-out" style="width: 82%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-ink-subtle pt-1">
+<span class="">Used: 12.4 GB</span>
+<span class="">Total: 15.0 GB</span>
+</div>
+</section>
+<!-- Primary Action Rows -->
+<section class="space-y-stack-gap-md">
+<div class="font-label-md text-label-md text-ink-subtle px-1">DATA OPERATIONS</div>
+<div class="soft-card overflow-hidden">
+<!-- Row: Export -->
+<button class="w-full flex items-center justify-between p-card-padding hover:bg-surface-container-low transition-colors duration-200 active-scale group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center">
+<div class="w-6 h-6">https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-</div>
+</div>
+<div class="text-left">
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">Export all data (ZIP)</div>
+<div class="font-body-md text-body-md text-ink-subtle">Download your complete library</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="mx-card-padding border-t border-surface-container"></div>
+<!-- Row: Local Backup -->
+<button class="w-full flex items-center justify-between p-card-padding hover:bg-surface-container-low transition-colors duration-200 active-scale group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="save">save</span>
+</div>
+<div class="text-left">
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">Local backup</div>
+<div class="font-body-md text-body-md text-ink-subtle">Secure copy on this device</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="mx-card-padding border-t border-surface-container"></div>
+<!-- Row: Restore -->
+<button class="w-full flex items-center justify-between p-card-padding hover:bg-surface-container-low transition-colors duration-200 active-scale group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="restore">restore</span>
+</div>
+<div class="text-left">
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">Restore from backup</div>
+<div class="font-body-md text-body-md text-ink-subtle">Import previous configurations</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="mx-card-padding border-t border-surface-container"></div>
+<!-- Row: Storage Used -->
+<button class="w-full flex items-center justify-between p-card-padding hover:bg-surface-container-low transition-colors duration-200 active-scale group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="database">database</span>
+</div>
+<div class="text-left">
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">Storage used</div>
+<div class="font-body-md text-body-md text-ink-subtle">Detailed breakdown by file type</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-ink-subtle">12.4 GB</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Advanced Options -->
+<section class="space-y-stack-gap-md">
+<div class="font-label-md text-label-md text-ink-subtle px-1">SECURITY</div>
+<div class="soft-card p-card-padding flex items-center justify-between">
+<div class="space-y-1">
+<div class="font-body-lg text-body-lg text-on-surface font-semibold">Auto-Backup</div>
+<div class="font-body-md text-body-md text-ink-subtle">Sync every 24 hours</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</section>
+<!-- Visual Decorative Element -->
+<div class="relative h-48 w-full rounded-2xl overflow-hidden mt-8 custom-shadow">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-90"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-8 z-10">
+<span class="material-symbols-outlined text-4xl mb-3" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<h3 class="font-headline-sm text-headline-sm">End-to-End Encryption</h3>
+<p class="font-label-md text-label-md opacity-80 mt-1">Your data is encrypted locally before being backed up to the cloud.</p>
+</div>
+<!-- Subtly description for generative image -->
+<div class="absolute inset-0 z-0">
+<img alt="Data security visualization" class="w-full h-full object-cover mix-blend-overlay opacity-30" data-alt="A sophisticated digital visualization of data encryption and network security. Intricate blue and silver geometric patterns of nodes and connecting lines represent secure data transfer. The lighting is low-key with a soft neon blue glow, creating a premium and reliable atmosphere for a document management professional interface. The overall aesthetic is minimalist, sleek, and high-tech." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU5WoWhS0FVY1H1ZZH02BvQ99iaxjdgWk5Mlgl9OamXryPzAbyVHtNb5HxZDY-F_nKR9r_JjEpOKTWYo_3d5q1ofk6Ev_iI0SllkEirddWoD46Ocd3Xwfy-GLlXsDDtIJ4XVg9nFKJQTZz7fmzacejQjl5W5yY5wYuh-k-zEPUgVpDkI4b0FEcP5Af3DsQMQBAObzJO4ITnsf2NUvKAVO4SrJSj03gzG0_W5EA5qOnfYlq90b2JiQxQg1PShyQDahbK7UWrr_AYspw">
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Suppressed on Web via responsive classes) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.02)] h-20 md:hidden">
+<button class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80 transition-transform duration-150 active:scale-95">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80 transition-transform duration-150 active:scale-95">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm">Docs</span>
+</button>
+<!-- Global FAB -->
+<button class="w-14 h-14 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center -translate-y-4 custom-shadow active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="add">add</span>
+</button>
+<button class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80 transition-transform duration-150 active:scale-95">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="font-label-sm text-label-sm">Templates</span>
+</button>
+<!-- Active Tab: Settings -->
+<button class="flex flex-col items-center justify-center text-primary hover:opacity-80 transition-transform duration-150 active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for storage bar animation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const bar = document.querySelector('.bg-primary');
+            if(bar) {
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = '82%';
+                }, 300);
+            }
+        });
+    </script>
+
+
+</body></html>

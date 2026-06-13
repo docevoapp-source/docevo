@@ -1,0 +1,262 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Docevo — Document Info</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#380d00",
+                    "status-shared": "#2F5AF3",
+                    "status-draft": "#E2E8F0",
+                    "on-tertiary-container": "#ffe7df",
+                    "on-primary-fixed-variant": "#0036bc",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-surface-variant": "#434655",
+                    "on-secondary-fixed": "#1a1b21",
+                    "on-secondary-fixed-variant": "#45474c",
+                    "surface-container-low": "#f3f4f6",
+                    "secondary-fixed": "#e2e2e9",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-container-high": "#e7e8ea",
+                    "secondary-fixed-dim": "#c6c6cd",
+                    "surface-bright": "#f8f9fb",
+                    "primary-fixed-dim": "#b8c3ff",
+                    "status-final": "#22C55E",
+                    "on-primary-fixed": "#001355",
+                    "on-error-container": "#93000a",
+                    "primary": "#2F5AF3",
+                    "on-background": "#16181D",
+                    "error": "#ba1a1a",
+                    "ink-subtle": "#64748B",
+                    "secondary": "#5d5e64",
+                    "on-primary-container": "#e8eaff",
+                    "tertiary": "#933100",
+                    "surface-container": "#edeef0",
+                    "tertiary-container": "#bc4100",
+                    "on-secondary": "#ffffff",
+                    "background": "#F5F6F8",
+                    "inverse-primary": "#b8c3ff",
+                    "surface-variant": "#e1e2e4",
+                    "on-surface": "#16181D",
+                    "outline": "#E2E8F0",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "outline-variant": "#c4c5d8",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#2f5af3",
+                    "surface-tint": "#2F5AF3",
+                    "surface": "#FFFFFF",
+                    "secondary-container": "#dfdfe6",
+                    "primary-fixed": "#dde1ff",
+                    "tertiary-fixed": "#ffdbce",
+                    "surface-dim": "#d9dadc",
+                    "on-secondary-container": "#616268",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "12px",
+                    "2xl": "14px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-gap-lg": "24px",
+                    "stack-gap-md": "16px",
+                    "stack-gap-sm": "8px",
+                    "screen-gutter": "16px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F5F6F8;
+            color: #16181D;
+        }
+        .soft-shadow {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            bottom: -8px;
+            width: 2px;
+            background-color: #E2E8F0;
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-12">
+<!-- Header Bar -->
+<header class="sticky top-0 z-50 bg-background/80 backdrop-blur-md px-screen-gutter h-16 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm">Document Info</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface">more_vert</span>
+</button>
+</header>
+<main class="max-w-2xl mx-auto px-screen-gutter pt-4 space-y-6">
+<!-- Header Card -->
+<section class="bg-surface rounded-2xl p-card-padding soft-shadow flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-xl flex items-center justify-center mb-4 overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Docevo Logo" class="w-full h-full object-contain"></div>
+<h2 class="font-headline-md text-headline-md mb-1">Quotation — Verma</h2>
+<p class="font-body-md text-ink-subtle mb-4">Q-2026-012</p>
+<span class="px-4 py-1.5 rounded-full bg-status-shared/15 text-status-shared font-label-md">Shared</span>
+</section>
+<!-- Details Section -->
+<section>
+<h3 class="font-label-md text-ink-subtle uppercase tracking-wider mb-3 px-1">Details</h3>
+<div class="bg-surface rounded-2xl soft-shadow divide-y divide-outline">
+<div class="p-card-padding flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-ink-subtle">folder</span>
+<span class="font-body-md">Folder</span>
+</div>
+<span class="font-body-md font-semibold">Sharma Wedding</span>
+</div>
+<div class="p-card-padding flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-ink-subtle">style</span>
+<span class="font-body-md">Template</span>
+</div>
+<span class="font-body-md font-semibold">Royal Quote v2</span>
+</div>
+<div class="p-card-padding flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-ink-subtle">calendar_today</span>
+<span class="font-body-md">Created</span>
+</div>
+<span class="font-body-md font-semibold">02 Jun 2026</span>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section>
+<h3 class="font-label-md text-ink-subtle uppercase tracking-wider mb-3 px-1">Timeline</h3>
+<div class="bg-surface rounded-2xl p-card-padding soft-shadow space-y-6">
+<div class="timeline-item flex gap-4 relative timeline-line">
+<div class="z-10 w-4 h-4 rounded-full bg-primary mt-1 shadow-[0_0_0_4px_rgba(47,90,243,0.1)]"></div>
+<div>
+<p class="font-body-md font-semibold">Exported PDF</p>
+<p class="font-label-md text-ink-subtle">05 Jun 2026 • 11:42 AM</p>
+</div>
+</div>
+<div class="timeline-item flex gap-4 relative timeline-line">
+<div class="z-10 w-4 h-4 rounded-full bg-outline-variant mt-1"></div>
+<div>
+<p class="font-body-md font-semibold">Edited</p>
+<p class="font-label-md text-ink-subtle">03 Jun 2026 • 04:15 PM</p>
+</div>
+</div>
+<div class="timeline-item flex gap-4 relative timeline-line">
+<div class="z-10 w-4 h-4 rounded-full bg-outline-variant mt-1"></div>
+<div>
+<p class="font-body-md font-semibold">Created</p>
+<p class="font-label-md text-ink-subtle">02 Jun 2026 • 09:00 AM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Exports Section -->
+<section>
+<h3 class="font-label-md text-ink-subtle uppercase tracking-wider mb-3 px-1">Exports</h3>
+<div class="bg-surface rounded-2xl p-card-padding soft-shadow flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-error/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-weight="fill" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+</div>
+<div>
+<p class="font-body-md font-semibold truncate max-w-[180px]">Quotation_Verma_v2.pdf</p>
+<p class="font-label-md text-ink-subtle">1.2 MB • PDF</p>
+</div>
+</div>
+<button aria-label="Reshare PDF" class="w-10 h-10 flex items-center justify-center rounded-full border border-outline hover:border-primary hover:text-primary transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+</button>
+</div>
+</section>
+<!-- Action Section -->
+<section class="pt-8 pb-4">
+<button class="w-full h-[50px] flex items-center justify-center gap-2 rounded-xl border-2 border-error/20 text-error font-semibold hover:bg-error/5 transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined">delete</span>
+<span class="">Delete Document</span>
+</button>
+<p class="text-center font-label-sm text-ink-subtle mt-4">This action cannot be undone. All data will be permanently removed.</p>
+</section>
+</main>
+<!-- Contextual FAB Suppressed as per instructions for Details/Settings screens -->
+<script>
+        // Subtle interaction for the "Exports" card
+        const exportCard = document.querySelector('.group');
+        if(exportCard) {
+            exportCard.addEventListener('touchstart', () => {
+                exportCard.classList.add('bg-surface-container-low');
+            });
+            exportCard.addEventListener('touchend', () => {
+                exportCard.classList.remove('bg-surface-container-low');
+            });
+        }
+
+        // Back button simulation
+        const backBtn = document.querySelector('button[aria-label="Go back"]');
+        if(backBtn) {
+            backBtn.onclick = () => {
+                console.log("Navigating back...");
+                // In a real app: window.history.back();
+            };
+        }
+    </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Docevo - Help &amp; About</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#dde1ff",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#e7e8ea",
+            "on-error": "#ffffff",
+            "background": "#f8f9fb",
+            "surface-dim": "#d9dadc",
+            "on-tertiary-container": "#ffe7df",
+            "secondary-fixed": "#e2e2e9",
+            "on-secondary-container": "#616268",
+            "tertiary-fixed": "#ffdbce",
+            "on-primary-fixed": "#001355",
+            "surface-container-highest": "#e1e2e4",
+            "on-tertiary-fixed": "#380d00",
+            "tertiary-fixed-dim": "#ffb59a",
+            "surface-bright": "#f8f9fb",
+            "inverse-on-surface": "#f0f1f3",
+            "surface-variant": "#e1e2e4",
+            "outline": "#747687",
+            "surface-tint": "#1c4de7",
+            "on-primary-fixed-variant": "#0036bc",
+            "secondary-container": "#dfdfe6",
+            "outline-variant": "#c4c5d8",
+            "secondary-fixed-dim": "#c6c6cd",
+            "tertiary": "#933100",
+            "on-secondary-fixed": "#1a1b21",
+            "status-shared": "#2F5AF3",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#802a00",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#edeef0",
+            "on-background": "#191c1e",
+            "tertiary-container": "#bc4100",
+            "primary-container": "#2f5af3",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#45474c",
+            "surface-container-low": "#f3f4f6",
+            "status-final": "#22C55E",
+            "on-surface-variant": "#434655",
+            "status-draft": "#E2E8F0",
+            "inverse-surface": "#2e3132",
+            "on-tertiary": "#ffffff",
+            "secondary": "#5d5e64",
+            "surface": "#FFFFFF",
+            "on-primary-container": "#e8eaff",
+            "primary-fixed-dim": "#b8c3ff",
+            "error-container": "#ffdad6",
+            "ink-subtle": "#64748B",
+            "on-surface": "#191c1e",
+            "inverse-primary": "#b8c3ff",
+            "primary": "#003fd7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-gap-sm": "8px",
+            "card-padding": "20px",
+            "stack-gap-md": "16px",
+            "stack-gap-lg": "24px",
+            "screen-gutter": "16px"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8f9fb;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .soft-shadow {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+    .custom-transition {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased overflow-x-hidden pb-24">
+<!-- Top AppBar -->
+<header class="bg-background dark:bg-on-surface flex justify-between items-center w-full px-screen-gutter h-16 sticky top-0 z-50 transition-colors duration-200">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-full p-2 transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-inverse-primary">Docevo</h1>
+</div>
+<div class="flex items-center">
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-full p-2 transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="max-w-2xl mx-auto px-screen-gutter mt-8 space-y-stack-gap-lg">
+<!-- Hero Section / Brand Identity -->
+<section class="text-center space-y-stack-gap-sm mb-12">
+<div class="inline-flex items-center justify-center w-20 h-20 bg-primary-container rounded-2xl soft-shadow mb-4"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Docevo logo" class="w-full h-full object-contain"></div>
+<h2 class="font-headline-md text-headline-md text-on-background">Help &amp; About</h2>
+<p class="font-body-md text-body-md text-ink-subtle">How can we help you craft better today?</p>
+</section>
+<!-- Navigation Rows -->
+<div class="space-y-stack-gap-md">
+<!-- Support Section -->
+<div class="space-y-stack-gap-sm">
+<h3 class="font-label-md text-label-md text-ink-subtle px-2 uppercase tracking-wider">Support</h3>
+<!-- Contact support -->
+<a class="flex items-center justify-between p-card-padding bg-surface rounded-[14px] soft-shadow border border-[#E2E8F0] hover:border-primary-container custom-transition group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Contact support</span>
+</div>
+<span class="material-symbols-outlined text-ink-subtle group-hover:translate-x-1 custom-transition" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- WhatsApp us -->
+<a class="flex items-center justify-between p-card-padding bg-surface rounded-[14px] soft-shadow border border-[#E2E8F0] hover:border-status-final custom-transition group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-[#E8F5E9] flex items-center justify-center text-status-final">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">WhatsApp us</span>
+</div>
+<span class="material-symbols-outlined text-ink-subtle group-hover:translate-x-1 custom-transition" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<!-- Feedback Section -->
+<div class="space-y-stack-gap-sm pt-4">
+<h3 class="font-label-md text-label-md text-ink-subtle px-2 uppercase tracking-wider">Feedback</h3>
+<!-- Rate the app -->
+<a class="flex items-center justify-between p-card-padding bg-surface rounded-[14px] soft-shadow border border-[#E2E8F0] hover:border-primary-container custom-transition group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Rate the app</span>
+</div>
+<span class="material-symbols-outlined text-ink-subtle group-hover:translate-x-1 custom-transition" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<!-- Legal Section -->
+<div class="space-y-stack-gap-sm pt-4">
+<h3 class="font-label-md text-label-md text-ink-subtle px-2 uppercase tracking-wider">Legal</h3>
+<!-- Terms -->
+<a class="flex items-center justify-between p-card-padding bg-surface rounded-[14px] soft-shadow border border-[#E2E8F0] hover:border-primary-container custom-transition group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Terms</span>
+</div>
+<span class="material-symbols-outlined text-ink-subtle group-hover:translate-x-1 custom-transition" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- Privacy -->
+<a class="flex items-center justify-between p-card-padding bg-surface rounded-[14px] soft-shadow border border-[#E2E8F0] hover:border-primary-container custom-transition group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Privacy</span>
+</div>
+<span class="material-symbols-outlined text-ink-subtle group-hover:translate-x-1 custom-transition" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- App Image Banner (Asymmetric Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+<div class="relative h-48 rounded-[14px] overflow-hidden soft-shadow">
+<img alt="Office space" class="w-full h-full object-cover" data-alt="A brightly lit, minimalist home office space with a clean white desk, a single green plant, and a high-end laptop showing document software. The lighting is soft and natural, emphasizing a calm and professional atmosphere. The color palette is predominantly white and soft grey with natural wood accents, fitting a modern light-mode business aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDNhCRnxZ5EO5SJMQBhdEwgLbJhtGMWKw4Fr5GKM0cE0pI0bT1Go7_6hxqp7GKyoNBFZHoPOGo655ghvP9rUH4P3xfVSwc2AK03uTw25Q_Wt8YMxUGmrSXCmsNaVPDMibvOk0M71S0RFvpSti8GsAH0bEZ4bjjKLCiHVjlXkd_CPDRU0azKg0awBodUevMtE12tdk7s9MJZpMejXDOEQkGqeI7m4cOogM9qKVF0lZGi82z3ZBgM-LdjC1O7_7CDT3seTFyNkdKQN_G">
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4">
+<p class="text-white font-label-md text-label-md">Professional Tools</p>
+</div>
+</div>
+<div class="relative h-48 rounded-[14px] overflow-hidden soft-shadow">
+<img alt="Documents" class="w-full h-full object-cover" data-alt="Close-up of a neatly organized stack of premium paper documents on a textured white surface. Soft ambient shadows create depth, reflecting a sense of craftsmanship and order. The image maintains a clean, minimalist look with subtle blue highlights to align with the primary brand color." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkq0jK958UkaU4EftaW7qO_LkcbK_YunvTW1yvsfuvrAnI1rHxBC3-JHPeXvzSeg0GH2Wt3hrjEi0j2xnCubmzGb5q1ASI9ewLRXtJJ88n-icq38AtcONwcNfEDacVtiNVEykZba9L7C26OBwZ5WSCV7hiXfnpHbVEbkGtKpFQOP4dbmllDhhCrg18wx05A6ul8kS5gp-zQy3G_pnq5wPlAFIPZUZuwtHqaye4QiDr0ZplOVWn43iK8w3Mzhgzmi_YveaoARFkzOXF">
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4">
+<p class="text-white font-label-md text-label-md">Crafted with Care</p>
+</div>
+</div>
+</section>
+<!-- Version Number -->
+<footer class="text-center pt-8 pb-12">
+<p class="font-label-md text-label-md text-ink-subtle">Version 1.0.0</p>
+<p class="font-label-sm text-label-sm text-ink-subtle opacity-50 mt-1">© 2024 Docevo Inc.</p>
+</footer>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface dark:bg-inverse-surface h-20 shadow-[0_-2px_10px_rgba(0,0,0,0.02)]">
+<a class="flex flex-col items-center justify-center text-ink-subtle dark:text-surface-variant hover:opacity-80 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-ink-subtle dark:text-surface-variant hover:opacity-80 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm mt-1">Docs</span>
+</a>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary-container rounded-full flex items-center justify-center text-white soft-shadow active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center text-ink-subtle dark:text-surface-variant hover:opacity-80 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="font-label-sm text-label-sm mt-1">Templates</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm mt-1">Settings</span>
+</a>
+</nav>
+<script>
+    // Micro-interactions for list items
+    document.querySelectorAll('a[href="#"]').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        // Feedback visual
+        item.classList.add('scale-[0.98]');
+        setTimeout(() => item.classList.remove('scale-[0.98]'), 150);
+      });
+    });
+  </script>
+
+
+
+
+</body></html>

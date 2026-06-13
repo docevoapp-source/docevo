@@ -1,0 +1,238 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Docevo - Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .soft-elevation {
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.02);
+        }
+        .notification-row:active {
+            transform: scale(0.98);
+            transition: transform 150ms ease;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#dde1ff",
+                      "error": "#ba1a1a",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e7e8ea",
+                      "on-error": "#ffffff",
+                      "background": "#f8f9fb",
+                      "surface-dim": "#d9dadc",
+                      "on-tertiary-container": "#ffe7df",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-secondary-container": "#616268",
+                      "tertiary-fixed": "#ffdbce",
+                      "on-primary-fixed": "#001355",
+                      "surface-container-highest": "#e1e2e4",
+                      "on-tertiary-fixed": "#380d00",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-bright": "#f8f9fb",
+                      "inverse-on-surface": "#f0f1f3",
+                      "surface-variant": "#e1e2e4",
+                      "outline": "#747687",
+                      "surface-tint": "#1c4de7",
+                      "on-primary-fixed-variant": "#0036bc",
+                      "secondary-container": "#dfdfe6",
+                      "outline-variant": "#c4c5d8",
+                      "secondary-fixed-dim": "#c6c6cd",
+                      "tertiary": "#933100",
+                      "on-secondary-fixed": "#1a1b21",
+                      "status-shared": "#2F5AF3",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#edeef0",
+                      "on-background": "#191c1e",
+                      "tertiary-container": "#bc4100",
+                      "primary-container": "#2f5af3",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#45474c",
+                      "surface-container-low": "#f3f4f6",
+                      "status-final": "#22C55E",
+                      "on-surface-variant": "#434655",
+                      "status-draft": "#E2E8F0",
+                      "inverse-surface": "#2e3132",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#5d5e64",
+                      "surface": "#FFFFFF",
+                      "on-primary-container": "#e8eaff",
+                      "primary-fixed-dim": "#b8c3ff",
+                      "error-container": "#ffdad6",
+                      "ink-subtle": "#64748B",
+                      "on-surface": "#191c1e",
+                      "inverse-primary": "#b8c3ff",
+                      "primary": "#003fd7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-gap-sm": "8px",
+                      "card-padding": "20px",
+                      "stack-gap-md": "16px",
+                      "stack-gap-lg": "24px",
+                      "screen-gutter": "16px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top AppBar (Back and Clear Header) -->
+<header class="bg-background dark:bg-on-surface sticky top-0 z-40 transition-colors duration-200 h-16 flex justify-between items-center w-full px-screen-gutter">
+<div class="flex items-center gap-4 gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors" onclick="window.history.back()">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div class="w-8 h-8 flex items-center justify-center shrink-0"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Docevo Logo" class="w-full h-full object-contain"></div><h1 class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary">Notifications</h1>
+</div>
+<button class="font-label-md text-label-md text-primary dark:text-inverse-primary hover:bg-surface-container-high px-3 py-2 rounded-lg transition-colors">
+            Clear
+        </button>
+</header>
+<main class="max-w-2xl mx-auto px-screen-gutter pt-stack-gap-lg space-y-stack-gap-lg">
+<!-- Section: Today -->
+<section>
+<div class="flex items-center justify-between mb-4 px-1">
+<h2 class="font-label-md text-label-md text-ink-subtle uppercase tracking-widest">Today</h2>
+</div>
+<div class="space-y-3">
+<!-- Trial ends in 7 days -->
+<div class="notification-row group flex items-start gap-stack-gap-md p-card-padding bg-surface rounded-[14px] soft-elevation border border-[#E2E8F0] hover:border-primary/20 transition-all cursor-pointer">
+<div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2 mb-1">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Trial ends in 7 days</h3>
+<span class="font-label-sm text-label-sm text-ink-subtle shrink-0">2h ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Your premium trial is coming to an end. Renew now to maintain access to advanced document workflows.</p>
+</div>
+</div>
+<!-- PDF exported -->
+<div class="notification-row group flex items-start gap-stack-gap-md p-card-padding bg-surface rounded-[14px] soft-elevation border border-[#E2E8F0] hover:border-primary/20 transition-all cursor-pointer">
+<div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-status-final/10 text-status-final">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2 mb-1">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface truncate">PDF exported</h3>
+<span class="font-label-sm text-label-sm text-ink-subtle shrink-0">5h ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">"Q3 Financial Report" has been successfully converted to PDF and is ready for sharing.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Earlier -->
+<section>
+<div class="flex items-center justify-between mb-4 px-1">
+<h2 class="font-label-md text-label-md text-ink-subtle uppercase tracking-widest">Earlier</h2>
+</div>
+<div class="space-y-3">
+<!-- Draft untouched for 7 days -->
+<div class="notification-row group flex items-start gap-stack-gap-md p-card-padding bg-surface rounded-[14px] soft-elevation border border-[#E2E8F0] hover:border-primary/20 transition-all cursor-pointer">
+<div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2 mb-1">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Draft untouched for 7 days</h3>
+<span class="font-label-sm text-label-sm text-ink-subtle shrink-0">Yesterday</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">"Client Onboarding Flow" hasn't been updated in a week. Do you want to pick up where you left off?</p>
+</div>
+</div>
+<!-- Another Placeholder Notification -->
+<div class="notification-row group flex items-start gap-stack-gap-md p-card-padding bg-surface rounded-[14px] soft-elevation border border-[#E2E8F0] hover:border-primary/20 transition-all cursor-pointer opacity-70">
+<div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-status-shared/10 text-status-shared">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2 mb-1">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Collaborator Added</h3>
+<span class="font-label-sm text-label-sm text-ink-subtle shrink-0">Oct 24</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Sarah Jenkins joined the "Product Roadmap" folder as an editor.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Anchor / Placeholder Animation -->
+<div class="mt-12 flex justify-center opacity-40">
+
+</div>
+</main>
+<!-- Bottom Navigation Suppressed because this is a sub-page/focused journey (Back button exists) -->
+<!-- However, to follow the task of a "Dashboard" feel for the platform, the Nav might be needed. 
+         Wait, guidelines say: "Exclude navigation shell if the page intent is: Any sub-page featuring a 'Close' or 'Back' action." 
+         This has a back button, so I will prioritize the content canvas and suppress standard Shell. -->
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('.notification-row').forEach(row => {
+            row.addEventListener('click', () => {
+                // Mock opening notification
+                console.log('Opening notification details');
+            });
+        });
+    </script>
+
+
+
+
+
+
+</body></html>

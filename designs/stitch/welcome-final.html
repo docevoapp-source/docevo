@@ -1,0 +1,277 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Docevo - Intro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(-1.5deg);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        .floating-card-1 {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card-2 {
+            animation: floatReverse 7s ease-in-out infinite;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#380d00",
+                        "tertiary": "#933100",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "inverse-primary": "#b8c3ff",
+                        "on-tertiary-container": "#ffe7df",
+                        "secondary-container": "#dfdfe6",
+                        "error-container": "#ffdad6",
+                        "status-shared": "#2F5AF3",
+                        "secondary-fixed": "#e2e2e9",
+                        "background": "#f8f9fb",
+                        "surface-container-high": "#e7e8ea",
+                        "on-secondary-fixed-variant": "#45474c",
+                        "on-secondary-fixed": "#1a1b21",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "surface-bright": "#f8f9fb",
+                        "outline-variant": "#c4c5d8",
+                        "tertiary-container": "#bc4100",
+                        "surface-container": "#edeef0",
+                        "on-primary-fixed": "#001355",
+                        "outline": "#747687",
+                        "secondary": "#5d5e64",
+                        "surface-dim": "#d9dadc",
+                        "status-final": "#22C55E",
+                        "on-primary-fixed-variant": "#0036bc",
+                        "on-primary-container": "#e8eaff",
+                        "ink-subtle": "#64748B",
+                        "surface": "#FFFFFF",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#434655",
+                        "on-surface": "#191c1e",
+                        "on-secondary-container": "#616268",
+                        "surface-container-low": "#f3f4f6",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed": "#dde1ff",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#1c4de7",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#2f5af3",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-error": "#ffffff",
+                        "status-draft": "#E2E8F0",
+                        "secondary-fixed-dim": "#c6c6cd",
+                        "inverse-on-surface": "#f0f1f3",
+                        "primary": "#003fd7",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-variant": "#e1e2e4",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap-lg": "24px",
+                        "card-padding": "20px",
+                        "stack-gap-md": "16px",
+                        "screen-gutter": "16px",
+                        "stack-gap-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Background Shader -->
+<div class="fixed inset-0 z-0">
+</div>
+<!-- Main Content Layout -->
+<main class="relative z-10 flex flex-col items-center justify-between min-h-screen px-screen-gutter py-12 md:py-16 max-w-lg mx-auto overflow-hidden">
+<!-- Brand Logo -->
+<header class="w-full flex justify-center animate-fade-in-up">
+<div class="flex items-center gap-2 group cursor-pointer">
+<div class="w-10 h-10 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+  <img alt="Docevo Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqx-xRKHO3RolwRy9LOfj0z8M76W38VbggfdBpbWQhu9gErtqYRRJIfzSeqQhStIOMpGTfxm_9_aFZriLPWzRr5I2Ao2pxBOj_Kcqzr5pF8ZprIyFe90DgQLzI1qsnPluiBiHEnuFTYqdp9Cq2g8X8p4lm69ArmRxdKNHBbfnl34gQd4NNE5za8GPRoN92v5VZECVBsBGfsYQMhNik2mz03X4WXuHyNNiGVRGK1rZRPfMkb-OcIb7j-_Wh0gQm3kDbq6VB_wYSYl7C">
+</div>
+<h1 class="font-headline-md text-headline-md tracking-tight text-primary">Docevo</h1>
+</div>
+</header>
+<!-- Document Previews (Floating Cards) -->
+<div class="relative w-full h-64 md:h-80 flex items-center justify-center">
+<!-- Proposal Card -->
+<div class="absolute left-0 top-4 w-48 glass-card rounded-[14px] p-card-padding floating-card-1 animate-fade-in-up delay-100">
+<div class="flex items-center justify-between mb-4">
+<div class="flex gap-1">
+<div class="w-2 h-2 rounded-full bg-error/20"></div>
+<div class="w-2 h-2 rounded-full bg-status-shared/20"></div>
+</div>
+<span class="text-[10px] font-label-sm px-2 py-0.5 rounded-full bg-status-shared/15 text-status-shared">Shared</span>
+</div>
+<div class="space-y-2">
+<div class="h-3 w-3/4 bg-surface-container-highest rounded"></div>
+<div class="h-2 w-full bg-surface-container-high rounded"></div>
+<div class="h-2 w-5/6 bg-surface-container-high rounded"></div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a graphic designer with a friendly smile, set against a neutral studio background with soft directional lighting. The photo has a modern, high-contrast aesthetic that aligns with a minimalist document management application's user profile interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBPULE5R2wG457UCdmHuL0E0yA5xY1h2gDN5oq1MaMXjYuGYpRXHEQiu4oSQbr1ZHLlUg__86RxRs9IKaSTaLDil77Slu3LhU5YdCYIlZLbegvBvBpkYusNZoCh4Sga-Hxokl-TfbyMkW-OWSSVizA0UcJyEAGQP-2Vqj3cM3pnbhqfgAsPKRpAF9efMebfDtssZwQCc-_WRtYB7OGDJJEa9HJcfMQU88yuHln0rEmkvE3gDtP7Cl1OG6xymedpiqYii0rUeoxLAom">
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Client Proposal</span>
+</div>
+</div>
+<!-- Invoice Card -->
+<div class="absolute right-0 bottom-4 w-52 glass-card rounded-[14px] p-card-padding floating-card-2 animate-fade-in-up delay-200">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-[10px] font-label-sm px-2 py-0.5 rounded-full bg-status-final/15 text-status-final">Final</span>
+</div>
+<div class="space-y-2 mb-6">
+<div class="h-3 w-1/2 bg-surface-container-highest rounded"></div>
+<div class="h-8 w-full bg-surface-container-low border border-outline-variant/30 rounded-lg flex items-center px-3 justify-between">
+<div class="h-2 w-12 bg-surface-container-highest rounded"></div>
+<div class="h-2 w-8 bg-primary/20 rounded"></div>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="block text-[10px] text-ink-subtle uppercase tracking-wider font-bold">Total Amount</span>
+<span class="block font-headline-sm text-headline-sm text-on-surface">$2,450.00</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">done</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Copy and CTA Section -->
+<div class="w-full text-center space-y-stack-gap-lg">
+<div class="space-y-stack-gap-sm">
+<h2 class="font-display-lg text-display-lg text-on-surface animate-fade-in-up delay-300">
+                    Craft Professional Documents in Minutes
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant animate-fade-in-up delay-400 max-w-xs mx-auto">
+                    Simple templates for photographers, designers, and creators.
+                </p>
+</div>
+<!-- Pagination Dots -->
+<div class="flex justify-center gap-2 animate-fade-in-up delay-400">
+<div class="w-6 h-1.5 rounded-full bg-primary"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+<div class="space-y-stack-gap-md pt-4 animate-fade-in-up delay-500">
+<button class="w-full h-[50px] bg-primary text-on-primary font-semibold rounded-xl shadow-lg shadow-primary/25 hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 active:scale-95 flex items-center justify-center gap-2">
+                    Get Started
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="w-full py-2 font-label-md text-label-md text-secondary hover:text-primary transition-colors duration-200">
+                    Already have an account? <span class="text-primary font-bold">Sign In</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Subtle Grain Overlay for Texture -->
+<div class="pointer-events-none fixed inset-0 z-50 opacity-[0.03]" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png');"></div>
+<script>
+        // Micro-interaction for the primary button
+        const mainBtn = document.querySelector('button');
+        mainBtn.addEventListener('mousemove', (e) => {
+            const rect = mainBtn.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            mainBtn.style.setProperty('--x', `${x}px`);
+            mainBtn.style.setProperty('--y', `${y}px`);
+        });
+
+        // Simple dark mode toggle listener (for development/demo purposes)
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            // document.documentElement.classList.add('dark');
+        }
+    </script>
+
+
+</body></html>

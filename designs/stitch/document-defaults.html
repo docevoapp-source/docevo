@@ -1,0 +1,382 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Docevo - Document Defaults</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8f9fb;
+            color: #191c1e;
+            -webkit-font-smoothing: antialiased;
+        }
+        .soft-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            padding: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .soft-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .input-standard {
+            height: 50px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            padding: 0 16px;
+            background: #ffffff;
+            transition: border-color 0.2s ease, ring 0.2s ease;
+        }
+        .input-standard:focus {
+            outline: none;
+            border-color: #2F5AF3;
+            ring: 2px;
+            ring-color: rgba(47, 90, 243, 0.1);
+        }
+        .btn-primary {
+            height: 50px;
+            background: #2F5AF3;
+            color: white;
+            font-weight: 600;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        /* Custom toggle styling */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #E2E8F0;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #2F5AF3; }
+        input:checked + .slider:before { transform: translateX(20px); }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#dde1ff",
+                      "error": "#ba1a1a",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e7e8ea",
+                      "on-error": "#ffffff",
+                      "background": "#f8f9fb",
+                      "surface-dim": "#d9dadc",
+                      "on-tertiary-container": "#ffe7df",
+                      "secondary-fixed": "#e2e2e9",
+                      "on-secondary-container": "#616268",
+                      "tertiary-fixed": "#ffdbce",
+                      "on-primary-fixed": "#001355",
+                      "surface-container-highest": "#e1e2e4",
+                      "on-tertiary-fixed": "#380d00",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-bright": "#f8f9fb",
+                      "inverse-on-surface": "#f0f1f3",
+                      "surface-variant": "#e1e2e4",
+                      "outline": "#747687",
+                      "surface-tint": "#1c4de7",
+                      "on-primary-fixed-variant": "#0036bc",
+                      "secondary-container": "#dfdfe6",
+                      "outline-variant": "#c4c5d8",
+                      "secondary-fixed-dim": "#c6c6cd",
+                      "tertiary": "#933100",
+                      "on-secondary-fixed": "#1a1b21",
+                      "status-shared": "#2F5AF3",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#edeef0",
+                      "on-background": "#191c1e",
+                      "tertiary-container": "#bc4100",
+                      "primary-container": "#2f5af3",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#45474c",
+                      "surface-container-low": "#f3f4f6",
+                      "status-final": "#22C55E",
+                      "on-surface-variant": "#434655",
+                      "status-draft": "#E2E8F0",
+                      "inverse-surface": "#2e3132",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#5d5e64",
+                      "surface": "#FFFFFF",
+                      "on-primary-container": "#e8eaff",
+                      "primary-fixed-dim": "#b8c3ff",
+                      "error-container": "#ffdad6",
+                      "ink-subtle": "#64748B",
+                      "on-surface": "#191c1e",
+                      "inverse-primary": "#b8c3ff",
+                      "primary": "#003fd7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-gap-sm": "8px",
+                      "card-padding": "20px",
+                      "stack-gap-md": "16px",
+                      "stack-gap-lg": "24px",
+                      "screen-gutter": "16px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-background dark:bg-on-surface flex justify-between items-center w-full px-screen-gutter h-16 sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface p-2 rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-2"><img alt="Docevo logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-"><span class="font-headline-md text-headline-md text-primary dark:text-inverse-primary">Docevo</span></div>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface p-2 rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-2xl mx-auto px-screen-gutter pt-6">
+<!-- Hero Title Section -->
+<div class="mb-8">
+<h2 class="font-display-lg text-display-lg text-on-surface">Document Defaults</h2>
+<p class="font-body-md text-body-md text-ink-subtle mt-1">Global preferences for your business transactions.</p>
+</div>
+<div class="flex flex-col gap-6">
+<!-- NUMBERING SECTION -->
+<section>
+<div class="flex items-center gap-2 mb-3 px-1">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">counter_1</span>
+<h3 class="font-headline-sm text-headline-sm">Numbering</h3>
+</div>
+<div class="soft-card flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Quotation</p>
+<p class="font-body-md text-body-md text-ink-subtle">Prefix: QT-</p>
+</div>
+<div class="w-32">
+<input class="input-standard w-full text-right font-medium" placeholder="Next #" type="text" value="2024-001">
+</div>
+</div>
+<div class="h-px bg-outline-variant/30"></div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Invoice</p>
+<p class="font-body-md text-body-md text-ink-subtle">Prefix: INV-</p>
+</div>
+<div class="w-32">
+<input class="input-standard w-full text-right font-medium" placeholder="Next #" type="text" value="1052">
+</div>
+</div>
+<div class="h-px bg-outline-variant/30"></div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Receipt</p>
+<p class="font-body-md text-body-md text-ink-subtle">Prefix: RCP-</p>
+</div>
+<div class="w-32">
+<input class="input-standard w-full text-right font-medium" placeholder="Next #" type="text" value="098">
+</div>
+</div>
+</div>
+</section>
+<!-- TAX SECTION -->
+<section>
+<div class="flex items-center gap-2 mb-3 px-1">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">percent</span>
+<h3 class="font-headline-sm text-headline-sm">Tax</h3>
+</div>
+<div class="soft-card flex flex-col gap-6">
+<div>
+<label class="font-label-md text-label-md text-on-surface mb-2 block">Default GST Rate</label>
+<div class="flex gap-2">
+<button class="flex-1 h-12 rounded-xl border border-primary bg-primary-fixed text-primary font-semibold text-body-md">18%</button>
+<button class="flex-1 h-12 rounded-xl border border-outline-variant bg-surface text-on-surface-variant font-medium text-body-md hover:bg-surface-container">12%</button>
+<button class="flex-1 h-12 rounded-xl border border-outline-variant bg-surface text-on-surface-variant font-medium text-body-md hover:bg-surface-container">5%</button>
+<button class="flex-1 h-12 rounded-xl border border-outline-variant bg-surface text-on-surface-variant font-medium text-body-md hover:bg-surface-container">None</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Show GSTIN on Documents</p>
+<p class="font-body-md text-body-md text-ink-subtle">Automatically include tax ID in headers</p>
+</div>
+<label class="switch">
+<input checked="" type="checkbox">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</section>
+<!-- FORMAT SECTION -->
+<section>
+<div class="flex items-center gap-2 mb-3 px-1">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">format_list_bulleted</span>
+<h3 class="font-headline-sm text-headline-sm">Format</h3>
+</div>
+<div class="soft-card grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="font-label-md text-label-md text-on-surface mb-2 block">Currency Display</label>
+<select class="input-standard w-full font-body-md appearance-none">
+<option>USD ($)</option>
+<option selected="">INR (₹)</option>
+<option>EUR (€)</option>
+<option>GBP (£)</option>
+</select>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface mb-2 block">Date Format</label>
+<select class="input-standard w-full font-body-md appearance-none">
+<option>MM/DD/YYYY</option>
+<option selected="">DD/MM/YYYY</option>
+<option>YYYY-MM-DD</option>
+</select>
+</div>
+</div>
+</section>
+<!-- T&C BANK SECTION -->
+<section>
+<div class="flex items-center gap-2 mb-3 px-1">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">account_balance</span>
+<h3 class="font-headline-sm text-headline-sm">T&amp;C &amp; Bank Details</h3>
+</div>
+<div class="soft-card flex flex-col gap-4">
+<div>
+<label class="font-label-md text-label-md text-on-surface mb-2 block">Standard Terms &amp; Conditions</label>
+<textarea class="input-standard w-full h-32 py-3 font-body-md resize-none" placeholder="Enter terms that apply to all documents...">1. All payments should be made within 15 days.
+2. Goods once sold will not be taken back.
+3. Interest @ 18% p.a. will be charged for delayed payments.</textarea>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface mb-2 block">Bank Information</label>
+<textarea class="input-standard w-full h-24 py-3 font-body-md resize-none" placeholder="Bank Name, A/C No, IFSC Code...">State Bank of India
+A/C: 38472910482
+IFSC: SBIN0004521</textarea>
+</div>
+</div>
+</section>
+<!-- Save Action -->
+<div class="mt-4 px-1">
+<button class="btn-primary w-full shadow-lg shadow-primary-container/20">
+                    Save Changes
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface dark:bg-inverse-surface h-20 shadow-[0_-2px_10px_rgba(0,0,0,0.02)]">
+<a class="flex flex-col items-center justify-center text-ink-subtle dark:text-surface-variant hover:opacity-80 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-ink-subtle dark:text-surface-variant hover:opacity-80 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-label-sm mt-1">Docs</span>
+</a>
+<div class="relative -top-4">
+<button class="w-14 h-14 bg-primary-container rounded-full flex items-center justify-center text-white shadow-lg shadow-primary-container/30 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 32px;">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center text-ink-subtle dark:text-surface-variant hover:opacity-80 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="font-label-sm text-label-sm mt-1">Templates</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Input focus highlight
+        const inputs = document.querySelectorAll('.input-standard');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.closest('.soft-card')?.classList.add('ring-1', 'ring-primary/10');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.closest('.soft-card')?.classList.remove('ring-1', 'ring-primary/10');
+            });
+        });
+
+        // Toggle GST rate buttons
+        const rateButtons = document.querySelectorAll('section:nth-child(2) button');
+        rateButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                rateButtons.forEach(b => {
+                    b.classList.remove('bg-primary-fixed', 'text-primary', 'border-primary', 'font-semibold');
+                    b.classList.add('bg-surface', 'text-on-surface-variant', 'border-outline-variant', 'font-medium');
+                });
+                btn.classList.add('bg-primary-fixed', 'text-primary', 'border-primary', 'font-semibold');
+                btn.classList.remove('bg-surface', 'text-on-surface-variant', 'border-outline-variant', 'font-medium');
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

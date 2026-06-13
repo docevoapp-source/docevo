@@ -1,0 +1,388 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Docevo Document Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+        .section-active {
+            color: #003fd7;
+            background-color: #dde1ff;
+        }
+        .editor-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dde1ff",
+                        "background": "#f8f9fb",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface": "#FFFFFF",
+                        "surface-container-low": "#f3f4f6",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "outline": "#747687",
+                        "ink-subtle": "#64748B",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8ea",
+                        "tertiary-container": "#bc4100",
+                        "on-tertiary-fixed": "#380d00",
+                        "primary": "#003fd7",
+                        "secondary-fixed-dim": "#c6c6cd",
+                        "on-background": "#191c1e",
+                        "surface-variant": "#e1e2e4",
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1a1b21",
+                        "on-primary-container": "#e8eaff",
+                        "surface-dim": "#d9dadc",
+                        "on-primary-fixed": "#001355",
+                        "inverse-primary": "#b8c3ff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "outline-variant": "#c4c5d8",
+                        "on-tertiary-container": "#ffe7df",
+                        "on-secondary-container": "#616268",
+                        "status-draft": "#E2E8F0",
+                        "secondary": "#5d5e64",
+                        "surface-tint": "#1c4de7",
+                        "tertiary": "#933100",
+                        "surface-container": "#edeef0",
+                        "status-shared": "#2F5AF3",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "on-surface-variant": "#434655",
+                        "on-primary-fixed-variant": "#0036bc",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e2e2e9",
+                        "surface-bright": "#f8f9fb",
+                        "status-final": "#22C55E",
+                        "primary-container": "#2f5af3",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-fixed-variant": "#45474c",
+                        "secondary-container": "#dfdfe6",
+                        "surface-container-highest": "#e1e2e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "stack-gap-sm": "8px",
+                        "stack-gap-md": "16px",
+                        "stack-gap-lg": "24px",
+                        "screen-gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- Top AppBar (JSON Derived) -->
+<header class="bg-background dark:bg-on-surface fixed top-0 w-full z-50 flex justify-between items-center px-screen-gutter h-16 transition-colors duration-200">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-inverse-surface p-2 rounded-full">arrow_back</button>
+<div class="w-8 h-8"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Docevo Logo" class="w-full h-full object-contain"></div><h1 class="font-headline-md text-headline-md text-primary dark:text-inverse-primary">Docevo</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface p-2 rounded-full">notifications</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="font-label-md text-on-secondary-container">JS</span>
+</div>
+</div>
+</header>
+<main class="pt-20 px-screen-gutter">
+<div class="editor-container">
+<!-- Document Header -->
+<div class="mb-stack-gap-lg flex justify-between items-end">
+<div>
+<span class="font-label-md text-ink-subtle uppercase tracking-wider">Proposal Draft</span>
+<h2 class="font-display-lg text-display-lg mt-1">Website Redesign 2024</h2>
+</div>
+<div class="flex items-center gap-2 bg-status-draft px-3 py-1 rounded-full text-on-surface">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+<span class="font-label-md">Drafting</span>
+</div>
+</div>
+<!-- Sticky Chip Bar Navigation -->
+<div class="sticky top-16 bg-background/80 backdrop-blur-md z-40 py-4 -mx-screen-gutter px-screen-gutter flex gap-3 overflow-x-auto no-scrollbar">
+<button class="px-5 py-2 rounded-full font-label-md transition-all whitespace-nowrap shadow-sm bg-surface text-on-surface-variant" onclick="scrollToSection('client')">Client</button>
+<button class="px-5 py-2 rounded-full font-label-md hover:bg-surface-container-high transition-all whitespace-nowrap shadow-sm bg-surface text-on-surface-variant" onclick="scrollToSection('package')">Package</button>
+<button class="px-5 py-2 rounded-full font-label-md hover:bg-surface-container-high transition-all whitespace-nowrap shadow-sm bg-surface text-on-surface-variant" onclick="scrollToSection('totals')">Totals</button>
+<button class="px-5 py-2 rounded-full font-label-md hover:bg-surface-container-high transition-all whitespace-nowrap shadow-sm section-active" onclick="scrollToSection('terms')">Terms</button>
+</div>
+<div class="space-y-stack-gap-lg mt-4">
+<!-- Client Information Card -->
+<section class="bg-surface p-card-padding rounded-[14px] shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-[#E2E8F0]" id="client">
+<div class="flex items-center gap-3 mb-stack-gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Client Information</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-gap-md">
+<div class="space-y-2">
+<label class="font-label-md text-ink-subtle">Client Name</label>
+<input class="w-full h-[50px] px-4 rounded-[12px] border border-[#E2E8F0] focus:border-primary focus:ring-0 transition-colors bg-background/30" placeholder="e.g. Acme Corp" type="text" value="Acme Digital Solutions">
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-ink-subtle">Contact Email</label>
+<input class="w-full h-[50px] px-4 rounded-[12px] border border-[#E2E8F0] focus:border-primary focus:ring-0 transition-colors bg-background/30" placeholder="client@example.com" type="email" value="billing@acme.com">
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="font-label-md text-ink-subtle">Billing Address</label>
+<textarea class="w-full p-4 rounded-[12px] border border-[#E2E8F0] focus:border-primary focus:ring-0 transition-colors bg-background/30" rows="2">123 Business Parkway, Suite 400, San Francisco, CA 94107</textarea>
+</div>
+</div>
+</section>
+<!-- Package Row Editor Card -->
+<section class="bg-surface p-card-padding rounded-[14px] shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-[#E2E8F0]" id="package">
+<div class="flex justify-between items-center mb-stack-gap-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Selected Package</h3>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[18px]">settings</span> Manage Packages
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="text-left border-b border-[#E2E8F0]">
+<th class="pb-3 font-label-md text-ink-subtle uppercase">Description</th>
+<th class="pb-3 font-label-md text-ink-subtle uppercase w-20 text-center">Qty</th>
+<th class="pb-3 font-label-md text-ink-subtle uppercase w-32 text-right">Rate</th>
+<th class="pb-3 font-label-md text-ink-subtle uppercase w-32 text-right">Amount</th>
+<th class="pb-3 w-10"></th>
+</tr>
+</thead>
+<tbody id="package-rows">
+<tr class="group">
+<td class="py-4 pr-4">
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md p-0" type="text" value="UI/UX Design Phase">
+<p class="text-[12px] text-ink-subtle">Includes user interviews and high-fidelity wireframes.</p>
+</td>
+<td class="py-4">
+<input class="w-full bg-transparent border-none focus:ring-0 text-center font-body-md p-0 qty-input" type="number" value="1">
+</td>
+<td class="py-4">
+<input class="w-full bg-transparent border-none focus:ring-0 text-right font-body-md p-0 rate-input" type="text" value="$4,500.00">
+</td>
+<td class="py-4 text-right font-body-md text-on-surface">
+                                        $4,500.00
+                                    </td>
+<td class="py-4 text-right">
+<button class="material-symbols-outlined text-outline hover:text-error opacity-0 group-hover:opacity-100 transition-opacity">delete</button>
+</td>
+</tr>
+<tr class="group">
+<td class="py-4 pr-4 border-t border-[#F1F5F9]">
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md p-0" type="text" value="Frontend Development">
+<p class="text-[12px] text-ink-subtle">React-based development with full responsiveness.</p>
+</td>
+<td class="py-4 border-t border-[#F1F5F9]">
+<input class="w-full bg-transparent border-none focus:ring-0 text-center font-body-md p-0 qty-input" type="number" value="1">
+</td>
+<td class="py-4 border-t border-[#F1F5F9]">
+<input class="w-full bg-transparent border-none focus:ring-0 text-right font-body-md p-0 rate-input" type="text" value="$8,000.00">
+</td>
+<td class="py-4 text-right font-body-md text-on-surface border-t border-[#F1F5F9]">
+                                        $8,000.00
+                                    </td>
+<td class="py-4 text-right border-t border-[#F1F5F9]">
+<button class="material-symbols-outlined text-outline hover:text-error opacity-0 group-hover:opacity-100 transition-opacity">delete</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="mt-6 flex items-center gap-2 text-primary font-label-md hover:bg-primary-fixed/30 px-4 py-2 rounded-full transition-colors border border-dashed border-primary/30 w-full justify-center">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Add Row
+                    </button>
+</section>
+<!-- Totals & Summary Card -->
+<section class="bg-surface p-card-padding rounded-[14px] shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-[#E2E8F0]" id="totals">
+<div class="flex items-center gap-3 mb-stack-gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Financial Summary</h3>
+</div>
+<div class="space-y-4 max-w-sm ml-auto">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-ink-subtle">Subtotal</span>
+<span class="font-body-md text-on-surface">$12,500.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-ink-subtle">Tax (0%)</span>
+<span class="font-body-md text-on-surface">$0.00</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-[#E2E8F0]">
+<span class="font-headline-sm text-headline-sm text-on-surface">Total Amount</span>
+<span class="font-headline-sm text-headline-sm text-primary">$12,500.00</span>
+</div>
+</div>
+</section>
+<!-- Terms & Conditions Card -->
+<section class="bg-surface p-card-padding rounded-[14px] shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-[#E2E8F0]" id="terms">
+<div class="flex items-center gap-3 mb-stack-gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Terms &amp; Conditions</h3>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-background/50 rounded-[12px] border border-[#E2E8F0]">
+<p class="font-body-md text-on-surface-variant">50% upfront deposit required to commence work. Final payment due 14 days after delivery. Any additional revisions will be billed at $150/hr.</p>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[18px]">edit_note</span> Edit Terms
+                        </button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-inverse-surface border-t border-outline-variant shadow-lg">
+<div class="editor-container px-screen-gutter py-4 flex flex-col md:flex-row gap-3 justify-between items-center">
+<div class="hidden md:flex items-center gap-3 text-ink-subtle">
+<span class="material-symbols-outlined text-[18px]">cloud_done</span>
+<span class="font-label-md">Last saved 2 minutes ago</span>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-8 h-[50px] rounded-full border border-outline-variant font-label-md text-on-surface hover:bg-surface-container-low transition-all">
+                    Save Draft
+                </button>
+<button class="flex-1 md:flex-none px-8 h-[50px] bg-primary-container text-white rounded-full font-label-md hover:opacity-90 shadow-md transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">send</span>
+<span class="">Preview &amp; Export</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            const headerOffset = 140;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+
+            // Update active state
+            document.querySelectorAll('.sticky button').forEach(btn => {
+                btn.classList.remove('section-active');
+                btn.classList.add('bg-surface', 'text-on-surface-variant');
+            });
+            event.target.classList.add('section-active');
+            event.target.classList.remove('bg-surface', 'text-on-surface-variant');
+        }
+
+        // Micro-interactions for table inputs
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.closest('tr')?.classList.add('bg-primary-fixed/10');
+            });
+            input.addEventListener('blur', () => {
+                input.closest('tr')?.classList.remove('bg-primary-fixed/10');
+            });
+        });
+
+        // Sticky observer for chip highlight
+        const observerOptions = {
+            root: null,
+            rootMargin: '-150px 0px -50% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    const buttons = document.querySelectorAll('.sticky button');
+                    buttons.forEach(btn => {
+                        if (btn.textContent.toLowerCase() === id) {
+                            btn.classList.add('section-active');
+                            btn.classList.remove('bg-surface', 'text-on-surface-variant');
+                        } else {
+                            btn.classList.remove('section-active');
+                            btn.classList.add('bg-surface', 'text-on-surface-variant');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section[id]').forEach((section) => {
+            observer.observe(section);
+        });
+    </script>
+
+
+
+
+
+
+
+
+</body></html>

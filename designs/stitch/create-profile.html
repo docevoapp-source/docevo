@@ -1,0 +1,254 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Docevo - Create Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dde1ff",
+                        "background": "#f8f9fb",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface": "#FFFFFF",
+                        "surface-container-low": "#f3f4f6",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "outline": "#747687",
+                        "ink-subtle": "#64748B",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8ea",
+                        "tertiary-container": "#bc4100",
+                        "on-tertiary-fixed": "#380d00",
+                        "primary": "#003fd7",
+                        "secondary-fixed-dim": "#c6c6cd",
+                        "on-background": "#191c1e",
+                        "surface-variant": "#e1e2e4",
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1a1b21",
+                        "on-primary-container": "#e8eaff",
+                        "surface-dim": "#d9dadc",
+                        "on-primary-fixed": "#001355",
+                        "inverse-primary": "#b8c3ff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "outline-variant": "#c4c5d8",
+                        "on-tertiary-container": "#ffe7df",
+                        "on-secondary-container": "#616268",
+                        "status-draft": "#E2E8F0",
+                        "secondary": "#5d5e64",
+                        "surface-tint": "#1c4de7",
+                        "tertiary": "#933100",
+                        "surface-container": "#edeef0",
+                        "status-shared": "#2F5AF3",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "on-surface-variant": "#434655",
+                        "on-primary-fixed-variant": "#0036bc",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e2e2e9",
+                        "surface-bright": "#f8f9fb",
+                        "status-final": "#22C55E",
+                        "primary-container": "#2f5af3",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-fixed-variant": "#45474c",
+                        "secondary-container": "#dfdfe6",
+                        "surface-container-highest": "#e1e2e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "stack-gap-sm": "8px",
+                        "stack-gap-md": "16px",
+                        "stack-gap-lg": "24px",
+                        "screen-gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fb;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .soft-elevation {
+            box-shadow: 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+        .step-indicator-active {
+            background: #003fd7;
+            width: 24px;
+        }
+        .step-indicator-inactive {
+            background: #e1e2e4;
+            width: 8px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center">
+<!-- Top Navigation Bar (Suppressed Shell logic applied, simplified for transactional flow) -->
+<header class="w-full flex justify-between items-center px-screen-gutter h-16 max-w-lg">
+<div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Docevo Logo" class="w-full h-full object-cover"></div><span class="font-headline-sm text-headline-sm text-primary font-extrabold tracking-tight">Docevo</span></div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="close">close</span>
+</button>
+</header>
+<main class="w-full max-w-lg px-screen-gutter flex flex-col pt-8">
+<!-- Step Indicator Header -->
+<div class="flex flex-col gap-stack-gap-sm mb-10">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-ink-subtle">STEP 3 OF 4</span>
+<span class="font-label-md text-label-md text-primary font-bold">PROFILE SETUP</span>
+</div>
+<div class="flex gap-2 h-1.5 w-full">
+<div class="h-full rounded-full bg-primary flex-1 opacity-20"></div>
+<div class="h-full rounded-full bg-primary flex-1 opacity-20"></div>
+<div class="h-full rounded-full bg-primary flex-1"></div>
+<div class="h-full rounded-full bg-surface-variant flex-1"></div>
+</div>
+</div>
+<!-- Content Card -->
+<section class="bg-surface rounded-[14px] p-card-padding soft-elevation border border-outline-variant/30">
+<div class="mb-8">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Create your profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Tell us who you are and secure your account with a strong password.</p>
+</div>
+<form class="flex flex-col gap-6" id="profile-form">
+<!-- Full Name Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1" for="full-name">Full Name</label>
+<div class="relative">
+<input class="w-full h-[50px] px-4 rounded-[12px] border border-outline-variant bg-surface text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" id="full-name" placeholder="e.g. Jonathan Doe" type="text">
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1" for="password">Password</label>
+<div class="relative">
+<input class="w-full h-[50px] px-4 pr-12 rounded-[12px] border border-outline-variant bg-surface text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" id="password" placeholder="Create a password" type="password" value="ProfessionalDoc123!">
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility" id="pass-toggle-icon">visibility</span>
+</button>
+</div>
+<!-- Password Strength Meter -->
+<div class="mt-2 flex flex-col gap-2">
+<div class="flex gap-1.5 h-1">
+<div class="flex-1 rounded-full bg-status-final"></div>
+<div class="flex-1 rounded-full bg-status-final"></div>
+<div class="flex-1 rounded-full bg-status-final"></div>
+<div class="flex-1 rounded-full bg-outline-variant"></div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-final" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface">Good password</span>
+</div>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="mt-4 w-full h-[50px] bg-primary-container text-on-primary rounded-full font-headline-sm text-headline-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
+                    Continue
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+</section>
+<!-- Aesthetic Imagery Component -->
+<div class="mt-12 overflow-hidden rounded-[14px] aspect-[16/9] relative group cursor-pointer border border-outline-variant/20 shadow-sm">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A clean, minimalist workspace environment for a professional business owner. A high-end laptop sits on a sleek white oak desk next to a leather-bound planner and a ceramic cup of coffee. The lighting is soft and natural, streaming from a large window in a modern office space. The color palette is composed of serene blues, soft whites, and light wood tones, reflecting a state of organized productivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRWV2hH69bzjhWmdKNtT7U-kvmJIymitsjqWs_BC2YLYm5vDUfXN-jxw8uLcbynNXQouwZrK6iPGe7b0vJn7IqGqqX-1y16SAPQ_HEGXYkoz8fhkGkoG7uF41_QqoqyIrkuXCGI0sH4BnicRppQhKY9oNPPYsj03k-Em3nDrqTRKghPIr3md9_pQicjfpngk7WqAAqtE5_i6xaYKPdt_8oeC3LJ3Iuue5z9EJlBXBM9kR8ToUwwliNbtelo6wG0_KAiThZuCL62Nqz">
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/40 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="font-label-md text-label-md text-white/90">Curating your workspace experience...</p>
+</div>
+</div>
+<!-- Footer Help -->
+<footer class="mt-auto py-10 flex flex-col items-center gap-4">
+<p class="font-body-md text-body-md text-ink-subtle">Need help setting up?</p>
+<div class="flex gap-6">
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Support Center</a>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Privacy Policy</a>
+</div>
+</footer>
+</main>
+<!-- Floating Background Decor -->
+<div class="fixed top-[-10%] right-[-10%] w-[40%] aspect-square rounded-full bg-primary/5 blur-[100px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-[-5%] left-[-5%] w-[30%] aspect-square rounded-full bg-secondary/5 blur-[80px] -z-10 pointer-events-none"></div>
+<script>
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('pass-toggle-icon');
+            
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                toggleIcon.innerText = 'visibility_off';
+            } else {
+                passInput.type = 'password';
+                toggleIcon.innerText = 'visibility';
+            }
+        }
+
+        // Form submission prevent default for demo
+        document.getElementById('profile-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            console.log('Profile created, navigating to step 4...');
+            
+            // Visual feedback
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span>';
+            setTimeout(() => {
+                alert("Profile credentials saved. Proceeding to final step.");
+                window.location.reload();
+            }, 1000);
+        });
+    </script>
+
+
+
+
+</body></html>

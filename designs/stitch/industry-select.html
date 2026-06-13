@@ -1,0 +1,255 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Docevo - Select Industry</title>
+<!-- Google Fonts: Plus Jakarta Sans for the modern minimalist feel -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e2e4",
+                    "status-final": "#22C55E",
+                    "secondary-fixed-dim": "#c6c6cd",
+                    "surface": "#FFFFFF",
+                    "on-primary-fixed-variant": "#0036bc",
+                    "status-shared": "#2F5AF3",
+                    "primary-fixed": "#dde1ff",
+                    "ink-subtle": "#64748B",
+                    "on-surface": "#191c1e",
+                    "status-draft": "#E2E8F0",
+                    "tertiary": "#933100",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-surface-variant": "#434655",
+                    "surface-container-highest": "#e1e2e4",
+                    "inverse-on-surface": "#f0f1f3",
+                    "on-background": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#5d5e64",
+                    "secondary-container": "#dfdfe6",
+                    "inverse-primary": "#b8c3ff",
+                    "surface-dim": "#d9dadc",
+                    "surface-tint": "#1c4de7",
+                    "primary": "#003fd7",
+                    "on-primary-fixed": "#001355",
+                    "on-tertiary-fixed": "#380d00",
+                    "surface-container-high": "#e7e8ea",
+                    "tertiary-container": "#bc4100",
+                    "secondary-fixed": "#e2e2e9",
+                    "on-tertiary-container": "#ffe7df",
+                    "on-secondary-fixed-variant": "#45474c",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "surface-bright": "#f8f9fb",
+                    "on-secondary-container": "#616268",
+                    "inverse-surface": "#2e3132",
+                    "background": "#f8f9fb",
+                    "on-error-container": "#93000a",
+                    "outline": "#747687",
+                    "on-secondary-fixed": "#1a1b21",
+                    "outline-variant": "#c4c5d8",
+                    "surface-container-low": "#f3f4f6",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#b8c3ff",
+                    "surface-container": "#edeef0",
+                    "on-primary-container": "#e8eaff",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-container": "#2f5af3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-gap-lg": "24px",
+                    "screen-gutter": "16px",
+                    "card-padding": "20px",
+                    "stack-gap-sm": "8px",
+                    "stack-gap-md": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fb;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .industry-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .industry-card.selected {
+            background-color: rgba(47, 90, 243, 0.05);
+            border: 2px solid #2F5AF3;
+        }
+        .industry-card:not(.selected) {
+            border: 1px solid #E2E8F0;
+        }
+        .industry-card:active {
+            transform: scale(0.98);
+        }
+        /* Custom scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex items-center justify-center min-h-screen">
+<!-- Mobile-First Container (max-width 480px for onboarding flow) -->
+<main class="w-full max-w-[480px] bg-white min-h-screen md:min-h-[844px] md:rounded-[40px] md:shadow-2xl md:my-10 relative flex flex-col overflow-hidden border border-surface-container">
+<!-- Header (Back + Progress) -->
+<header class="flex justify-between items-center px-screen-gutter py-6"><button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors duration-200"><span class="material-symbols-outlined text-on-surface">arrow_back</span></button><div class="flex items-center gap-2"><div class="w-8 h-8"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Docevo Logo" class="w-full h-full object-contain"></div><span class="font-headline-md text-headline-md text-primary">Docevo</span></div><div class="px-3 py-1 bg-surface-container-low rounded-full"><span class="font-label-md text-label-md text-ink-subtle">1 of 4</span></div></header>
+<!-- Content Area -->
+<div class="flex-1 px-screen-gutter overflow-y-auto pb-32">
+<!-- Typography Section -->
+<div class="mt-4 mb-stack-gap-lg">
+<h1 class="font-headline-md text-[28px] text-on-surface leading-tight tracking-tight">
+                    What's your business?
+                </h1>
+<p class="font-body-lg text-body-lg text-ink-subtle mt-2">
+                    We'll set up templates made for your industry.
+                </p>
+</div>
+<!-- Industry Grid -->
+<div class="grid grid-cols-2 gap-4" id="industry-grid">
+<!-- Card: Photography -->
+<button class="industry-card flex flex-col items-start p-card-padding bg-surface rounded-[14px] text-left hover:border-primary-container group" onclick="selectIndustry(this)">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">photo_camera</span>
+</div>
+<span class="font-label-md text-on-surface block mb-1">Photography</span>
+<span class="font-label-sm text-ink-subtle">7 templates</span>
+</button>
+<!-- Card: Event Management -->
+<button class="industry-card flex flex-col items-start p-card-padding bg-surface rounded-[14px] text-left hover:border-primary-container group" onclick="selectIndustry(this)">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">calendar_today</span>
+</div>
+<span class="font-label-md text-on-surface block mb-1">Event Management</span>
+<span class="font-label-sm text-ink-subtle">7 templates</span>
+</button>
+<!-- Card: Catering -->
+<button class="industry-card flex flex-col items-start p-card-padding bg-surface rounded-[14px] text-left hover:border-primary-container group" onclick="selectIndustry(this)">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">restaurant</span>
+</div>
+<span class="font-label-md text-on-surface block mb-1">Catering</span>
+<span class="font-label-sm text-ink-subtle">7 templates</span>
+</button>
+<!-- Card: Makeup -->
+<button class="industry-card flex flex-col items-start p-card-padding bg-surface rounded-[14px] text-left hover:border-primary-container group" onclick="selectIndustry(this)">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">brush</span>
+</div>
+<span class="font-label-md text-on-surface block mb-1">Makeup</span>
+<span class="font-label-sm text-ink-subtle">7 templates</span>
+</button>
+<!-- Card: Design (Extra for filling space) -->
+<button class="industry-card flex flex-col items-start p-card-padding bg-surface rounded-[14px] text-left hover:border-primary-container group" onclick="selectIndustry(this)">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">draw</span>
+</div>
+<span class="font-label-md text-on-surface block mb-1">Design</span>
+<span class="font-label-sm text-ink-subtle">7 templates</span>
+</button>
+<!-- Card: Coaching -->
+<button class="industry-card flex flex-col items-start p-card-padding bg-surface rounded-[14px] text-left hover:border-primary-container group" onclick="selectIndustry(this)">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">psychology</span>
+</div>
+<span class="font-label-md text-on-surface block mb-1">Coaching</span>
+<span class="font-label-sm text-ink-subtle">7 templates</span>
+</button>
+</div>
+</div>
+<!-- Sticky Bottom Action Area -->
+<div class="absolute bottom-0 left-0 w-full p-screen-gutter bg-gradient-to-t from-white via-white to-transparent pt-10">
+<button class="w-full h-[50px] bg-secondary-container text-on-secondary-container font-semibold rounded-full flex items-center justify-center transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed" disabled="" id="continue-btn">
+                Continue
+            </button>
+</div>
+</main>
+<script>
+        function selectIndustry(element) {
+            // Remove selection from all cards
+            const cards = document.querySelectorAll('.industry-card');
+            cards.forEach(card => {
+                card.classList.remove('selected');
+                // Re-enable border stroke color if not using selection classes
+            });
+
+            // Add selection to clicked card
+            element.classList.add('selected');
+
+            // Enable the Continue button
+            const btn = document.getElementById('continue-btn');
+            btn.disabled = false;
+            
+            // Change button styles to active state
+            btn.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+            btn.classList.add('bg-primary', 'text-white', 'shadow-lg', 'shadow-primary/20');
+            
+            // Add a subtle click feedback
+            element.classList.add('scale-95');
+            setTimeout(() => {
+                element.classList.remove('scale-95');
+            }, 100);
+        }
+
+        // Initialize micro-interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            // Background subtle movement effect could go here if needed
+        });
+    </script>
+
+
+
+
+</body></html>

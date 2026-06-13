@@ -1,0 +1,29 @@
+{
+  "name": "@docevo/cli",
+  "version": "0.1.0",
+  "description": "Docevo developer CLI — build, version, ship, and manage releases",
+  "bin": {
+    "devo": "./bin/devo.js"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/devo.js"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.5.1",
+    "@supabase/supabase-js": "^2.108.1",
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "execa": "^9.5.2",
+    "googleapis": "^148.0.0",
+    "ora": "^8.2.0",
+    "semver": "^7.7.1",
+    "simple-git": "^3.27.0"
+  },
+  "keywords": ["docevo", "cli", "build", "android", "release"],
+  "license": "UNLICENSED",
+  "private": true
+}

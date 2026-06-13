@@ -1,0 +1,5 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Abstract Interlocking D-E Mark -->
+  <path d="M30 25 V75 C30 75 30 85 45 85 H60 C75 85 85 75 85 60 C85 45 75 35 60 35 H45 V55 H70" fill="none" stroke="#2F5AF3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 55 H30" fill="none" stroke="#A5B4FC" stroke-width="12" stroke-linecap="round"/>
+</svg>

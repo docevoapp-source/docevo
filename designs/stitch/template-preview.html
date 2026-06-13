@@ -1,0 +1,297 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dde1ff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8ea",
+                        "on-error": "#ffffff",
+                        "background": "#f8f9fb",
+                        "surface-dim": "#d9dadc",
+                        "on-tertiary-container": "#ffe7df",
+                        "secondary-fixed": "#e2e2e9",
+                        "on-secondary-container": "#616268",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-primary-fixed": "#001355",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-tertiary-fixed": "#380d00",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-bright": "#f8f9fb",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-variant": "#e1e2e4",
+                        "outline": "#747687",
+                        "surface-tint": "#1c4de7",
+                        "on-primary-fixed-variant": "#0036bc",
+                        "secondary-container": "#dfdfe6",
+                        "outline-variant": "#c4c5d8",
+                        "secondary-fixed-dim": "#c6c6cd",
+                        "tertiary": "#933100",
+                        "on-secondary-fixed": "#1a1b21",
+                        "status-shared": "#2F5AF3",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeef0",
+                        "on-background": "#191c1e",
+                        "tertiary-container": "#bc4100",
+                        "primary-container": "#2f5af3",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#45474c",
+                        "surface-container-low": "#f3f4f6",
+                        "status-final": "#22C55E",
+                        "on-surface-variant": "#434655",
+                        "status-draft": "#E2E8F0",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#5d5e64",
+                        "surface": "#FFFFFF",
+                        "on-primary-container": "#e8eaff",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "error-container": "#ffdad6",
+                        "ink-subtle": "#64748B",
+                        "on-surface": "#191c1e",
+                        "inverse-primary": "#b8c3ff",
+                        "primary": "#003fd7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap-sm": "8px",
+                        "card-padding": "20px",
+                        "stack-gap-md": "16px",
+                        "stack-gap-lg": "24px",
+                        "screen-gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F5F6F8;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .tonal-elevation {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+        .template-canvas {
+            transform-origin: top center;
+        }
+        .preview-scroll-area::-webkit-scrollbar {
+            width: 4px;
+        }
+        .preview-scroll-area::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background min-h-screen flex flex-col">
+<!-- Top Navigation Anchor -->
+<header class="bg-background docked full-width top-0 z-50 flex justify-between items-center w-full px-screen-gutter h-16">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary">Royal Template</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">share</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Template Preview -->
+<main class="flex-1 overflow-y-auto preview-scroll-area pt-4 pb-32 px-4 md:px-0">
+<div class="max-w-[800px] mx-auto">
+<!-- Contextual Info / Badge -->
+<div class="flex justify-center mb-6">
+<span class="inline-flex items-center px-4 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] mr-2" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    PREMIUM LAYOUT
+                </span>
+</div>
+<!-- The 'Royal' Document Render -->
+<div class="bg-white rounded-xl tonal-elevation overflow-hidden border border-outline-variant/30 min-h-[1000px] flex flex-col shadow-lg mb-8" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);">
+<!-- Document Header (Asymmetric Layout) -->
+<div class="grid grid-cols-12 p-12 border-b border-surface-container-high">
+<div class="col-span-12 md:col-span-7">
+<div class="w-16 h-16 rounded-xl overflow-hidden mb-6">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-" alt="Logo" class="w-full h-full object-contain">
+</div>
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Design Proposal</h2>
+<p class="font-body-md text-body-md text-ink-subtle">Reference: #QC-2024-0892</p>
+</div>
+<div class="col-span-12 md:col-span-5 flex flex-col items-start md:items-end justify-end mt-8 md:mt-0">
+<p class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-1">Issue Date</p>
+<p class="font-body-lg text-body-lg font-semibold mb-4">October 24, 2024</p>
+<p class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-1">Due Date</p>
+<p class="font-body-lg text-body-lg font-semibold">November 07, 2024</p>
+</div>
+</div>
+<!-- Client & Provider Section (Bento-ish) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-0 border-b border-surface-container-high">
+<div class="p-12 border-b md:border-b-0 md:border-r border-surface-container-high bg-surface-container-lowest">
+<h3 class="font-label-md text-label-md text-primary uppercase mb-4">From</h3>
+<p class="font-headline-sm text-headline-sm mb-2">Docevo Studio</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">128 Innovation Way<br>San Francisco, CA 94105<br>hello@docevo.io</p>
+</div>
+<div class="p-12">
+<h3 class="font-label-md text-label-md text-primary uppercase mb-4">Prepared For</h3>
+<p class="font-headline-sm text-headline-sm mb-2">Ethereal Brands Ltd.</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            4500 Skyline Boulevard<br>
+                            Austin, TX 78701<br>
+                            billing@ethereal.co
+                        </p>
+</div>
+</div>
+<!-- Template Body / Table -->
+<div class="p-12 flex-1">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b-2 border-primary-container/20">
+<th class="pb-4 font-label-md text-label-md text-on-surface uppercase">Description</th>
+<th class="pb-4 font-label-md text-label-md text-on-surface uppercase text-right">Qty</th>
+<th class="pb-4 font-label-md text-label-md text-on-surface uppercase text-right">Rate</th>
+<th class="pb-4 font-label-md text-label-md text-on-surface uppercase text-right">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<tr>
+<td class="py-6">
+<p class="font-body-lg font-semibold mb-1">Brand Identity Redesign</p>
+<p class="font-body-md text-body-md text-ink-subtle">Complete visual overhaul including logo, typography, and color systems.</p>
+</td>
+<td class="py-6 text-right font-body-lg">1</td>
+<td class="py-6 text-right font-body-lg">$4,500.00</td>
+<td class="py-6 text-right font-body-lg font-semibold">$4,500.00</td>
+</tr>
+<tr>
+<td class="py-6">
+<p class="font-body-lg font-semibold mb-1">UI/UX Strategy Session</p>
+<p class="font-body-md text-body-md text-ink-subtle">User journey mapping and information architecture planning.</p>
+</td>
+<td class="py-6 text-right font-body-lg">4</td>
+<td class="py-6 text-right font-body-lg">$250.00</td>
+<td class="py-6 text-right font-body-lg font-semibold">$1,000.00</td>
+</tr>
+<tr>
+<td class="py-6">
+<p class="font-body-lg font-semibold mb-1">Asset Production</p>
+<p class="font-body-md text-body-md text-ink-subtle">Social media kits and marketing collateral export.</p>
+</td>
+<td class="py-6 text-right font-body-lg">1</td>
+<td class="py-6 text-right font-body-lg">$850.00</td>
+<td class="py-6 text-right font-body-lg font-semibold">$850.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer Summary -->
+<div class="p-12 bg-primary-container text-on-primary-container grid grid-cols-12 gap-8 items-center">
+<div class="col-span-12 md:col-span-7">
+<p class="font-label-md text-label-md text-primary-fixed mb-2 uppercase">Payment Terms</p>
+<p class="font-body-md text-body-md opacity-90">Net 30. A 15% late fee will be applied to payments received after the due date.</p>
+</div>
+<div class="col-span-12 md:col-span-5 flex flex-col items-end">
+<div class="flex justify-between w-full mb-2 opacity-80">
+<span class="font-body-md text-body-md">Subtotal</span>
+<span class="font-body-md text-body-md">$6,350.00</span>
+</div>
+<div class="flex justify-between w-full mb-4 opacity-80">
+<span class="font-body-md text-body-md">Tax (8%)</span>
+<span class="font-body-md text-body-md">$508.00</span>
+</div>
+<div class="flex justify-between w-full border-t border-on-primary-container/20 pt-4">
+<span class="font-headline-sm text-headline-sm">Grand Total</span>
+<span class="font-headline-sm text-headline-sm">$6,858.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Decoration / Context -->
+<div class="text-center mb-12">
+<p class="font-body-md text-body-md text-ink-subtle italic">Designed with precision for business leaders who value clarity.</p>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Actions -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant/20 p-4 md:p-6 z-50 tonal-elevation">
+<div class="max-w-[800px] mx-auto flex flex-col md:flex-row gap-4">
+<button class="flex-1 h-[50px] rounded-xl border-2 border-primary-container text-primary font-semibold flex items-center justify-center hover:bg-primary-container/5 transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined mr-2">tune</span>
+                Customise Template
+            </button>
+<button class="flex-1 h-[50px] rounded-xl bg-primary-container text-white font-semibold flex items-center justify-center shadow-lg shadow-primary-container/20 hover:opacity-90 transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined mr-2" style="font-variation-settings: 'FILL' 1;">file_copy</span>
+                Use Template
+            </button>
+</div>
+</footer>
+<!-- Interactive Layer for hover effects -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple animation for the template container on load
+            const template = document.querySelector('.bg-white.rounded-xl');
+            template.style.opacity = '0';
+            template.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                template.style.transition = 'all 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+                template.style.opacity = '1';
+                template.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+
+
+
+
+</body></html>

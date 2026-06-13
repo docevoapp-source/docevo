@@ -1,0 +1,345 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Branding &amp; Theme Settings - Docevo</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#003fd7",
+                    "on-secondary-fixed": "#1a1b21",
+                    "surface-container-high": "#e7e8ea",
+                    "surface-bright": "#f8f9fb",
+                    "status-final": "#22C55E",
+                    "ink-subtle": "#64748B",
+                    "surface-tint": "#1c4de7",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f4f6",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "tertiary": "#933100",
+                    "on-primary-fixed-variant": "#0036bc",
+                    "secondary-fixed": "#e2e2e9",
+                    "on-surface": "#191c1e",
+                    "inverse-on-surface": "#f0f1f3",
+                    "status-draft": "#E2E8F0",
+                    "on-secondary-fixed-variant": "#45474c",
+                    "primary-fixed": "#dde1ff",
+                    "outline-variant": "#c4c5d8",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-fixed": "#380d00",
+                    "secondary": "#5d5e64",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6cd",
+                    "surface-variant": "#e1e2e4",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "background": "#f8f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffdbce",
+                    "surface-container": "#edeef0",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2f5af3",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-secondary-container": "#616268",
+                    "tertiary-container": "#bc4100",
+                    "inverse-primary": "#b8c3ff",
+                    "primary-fixed-dim": "#b8c3ff",
+                    "surface": "#FFFFFF",
+                    "on-primary-fixed": "#001355",
+                    "on-primary-container": "#e8eaff",
+                    "on-error-container": "#93000a",
+                    "status-shared": "#2F5AF3",
+                    "on-tertiary-container": "#ffe7df",
+                    "on-background": "#191c1e",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#dfdfe6",
+                    "outline": "#747687",
+                    "on-surface-variant": "#434655",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-gap-sm": "8px",
+                    "stack-gap-lg": "24px",
+                    "screen-gutter": "16px",
+                    "stack-gap-md": "16px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tonal-elevation {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top AppBar (from Shared Components JSON) -->
+<header class="bg-background flex justify-between items-center w-full px-screen-gutter h-16 fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-high transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Branding</h1>
+</div>
+<div class="flex items-center">
+<button class="p-2 hover:bg-surface-container-high transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="pt-20 px-screen-gutter max-w-xl mx-auto space-y-stack-gap-lg">
+<!-- Logo Section -->
+<section class="flex flex-col items-center py-stack-gap-lg">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center overflow-hidden tonal-elevation transition-transform hover:scale-105 duration-300">
+<img alt="Docevo Logo Preview" class="w-full h-full object-cover" data-alt="A clean and modern corporate logo featuring a minimalist monogram in white set against a deep royal blue circular background. The logo is rendered with a slight glossy finish, reflecting high-key studio lighting in a professional business setting. The overall aesthetic is sleek, premium, and calm, perfectly fitting for a high-end document management brand with a soft minimalist approach." id="brand-logo-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-">
+</div>
+<label class="absolute bottom-0 right-0 bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shadow-lg hover:bg-primary-container transition-colors" for="logo-upload">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</label>
+<input accept="image/*" class="hidden" id="logo-upload" type="file">
+</div>
+<button class="mt-4 text-primary font-label-md text-label-md uppercase tracking-wider hover:opacity-70 transition-opacity">Change logo</button>
+</section>
+<!-- Brand Color Section -->
+<div class="bg-surface rounded-xl p-card-padding tonal-elevation space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Brand color</h3>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary cursor-pointer border border-outline-variant transition-transform active:scale-90" id="color-swatch" onclick="document.getElementById('color-picker').click()"></div>
+<div class="flex-1 flex items-center bg-surface-container-low rounded-lg px-4 h-[50px] border border-outline-variant focus-within:border-primary transition-colors">
+<span class="text-ink-subtle mr-2 font-mono">#</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-mono text-on-surface uppercase" id="hex-input" maxlength="6" type="text" value="003FD7">
+<input class="invisible w-0 h-0" id="color-picker" type="color" value="#003fd7">
+</div>
+</div>
+</div>
+<!-- Default Theme Presets -->
+<div class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Default theme</h3>
+<div class="flex overflow-x-auto gap-stack-gap-md hide-scrollbar py-2 -mx-2 px-2">
+<!-- Theme Card 1 -->
+<div class="flex-shrink-0 w-32 aspect-[3/4] bg-surface-container-lowest rounded-xl p-3 border-2 border-primary tonal-elevation cursor-pointer flex flex-col justify-between">
+<div class="space-y-1">
+<div class="h-2 w-full bg-surface-container-high rounded-full"></div>
+<div class="h-2 w-3/4 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary mb-2"></div>
+<span class="text-label-md font-label-md">Modern</span>
+</div>
+</div>
+<!-- Theme Card 2 -->
+<div class="flex-shrink-0 w-32 aspect-[3/4] bg-[#1a1c1e] rounded-xl p-3 border border-outline-variant tonal-elevation cursor-pointer flex flex-col justify-between">
+<div class="space-y-1">
+<div class="h-2 w-full bg-[#43474e] rounded-full"></div>
+<div class="h-2 w-3/4 bg-[#43474e] rounded-full"></div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-[#d1e1ff] mb-2"></div>
+<span class="text-label-md font-label-md text-white">Classic</span>
+</div>
+</div>
+<!-- Theme Card 3 -->
+<div class="flex-shrink-0 w-32 aspect-[3/4] bg-[#fdfcf9] rounded-xl p-3 border border-outline-variant tonal-elevation cursor-pointer flex flex-col justify-between">
+<div class="space-y-1">
+<div class="h-2 w-full bg-[#f1efe7] rounded-full"></div>
+<div class="h-2 w-3/4 bg-[#f1efe7] rounded-full"></div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-[#6750a4] mb-2"></div>
+<span class="text-label-md font-label-md text-on-surface">Serene</span>
+</div>
+</div>
+<!-- Theme Card 4 -->
+<div class="flex-shrink-0 w-32 aspect-[3/4] bg-[#ffffff] rounded-xl p-3 border border-outline-variant tonal-elevation cursor-pointer flex flex-col justify-between shadow-sm">
+<div class="space-y-1">
+<div class="h-2 w-full bg-[#e2e8f0] rounded-full"></div>
+<div class="h-2 w-3/4 bg-[#e2e8f0] rounded-full"></div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-[#15803d] mb-2"></div>
+<span class="text-label-md font-label-md">Organic</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Preview Card -->
+<div class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live Preview</h3>
+<div class="bg-surface rounded-xl p-8 tonal-elevation border border-outline-variant min-h-[320px] flex flex-col" id="preview-document">
+<div class="flex justify-between items-start mb-12">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center overflow-hidden" id="mini-logo">
+<img alt="Docevo Mini Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn--wdMd3L3S5JSgivoLIPgAujTT_eKw4er2ma--L1JQqvCJTpcsvyFz1pDv2WMDfAZ242ioA7LAVDHALKK9MyhVnx2MX97cfp_zKFU0vEww2xioACAySDSDp1puOWrfSsWcOGmfaOLU4Ky-v4rgoedz23A5CKztNCsdYnPTZaulljrHgyDGvU8mDMOMXYW3gGeDew4awb3_QDg45V4kqmMEsov0r9jNIvNySNfGBWNDYiShOC5SFCVU2HbY_9sru5pkFQLxsYd17-">
+</div>
+<div class="text-right">
+<div class="h-3 w-32 bg-surface-container-high rounded-full ml-auto mb-2"></div>
+<div class="h-2 w-24 bg-surface-container-low rounded-full ml-auto"></div>
+</div>
+</div>
+<div class="space-y-4 flex-1">
+<div class="h-6 w-3/4 bg-on-surface rounded-md mb-6"></div>
+<div class="space-y-2">
+<div class="h-2 w-full bg-surface-container-high rounded-full"></div>
+<div class="h-2 w-full bg-surface-container-high rounded-full"></div>
+<div class="h-2 w-5/6 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="pt-8 flex justify-end">
+<div class="h-[40px] w-32 rounded-lg bg-primary" id="preview-button"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="pt-8">
+<button class="w-full h-[50px] bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-all active:scale-[0.98] tonal-elevation">
+                Save Branding
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation (from Shared Components JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.02)] h-20">
+<a class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-label-sm font-label-sm">Docs</span>
+</a>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-lg active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center text-ink-subtle hover:opacity-80" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="text-label-sm font-label-sm">Templates</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary hover:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-label-sm font-label-sm">Settings</span>
+</a>
+</nav>
+<script>
+        const colorPicker = document.getElementById('color-picker');
+        const hexInput = document.getElementById('hex-input');
+        const colorSwatch = document.getElementById('color-swatch');
+        const previewButton = document.getElementById('preview-button');
+        const miniLogo = document.getElementById('mini-logo');
+
+        // Update UI based on color
+        function updateColors(hex) {
+            const cleanHex = hex.startsWith('#') ? hex : '#' + hex;
+            colorSwatch.style.backgroundColor = cleanHex;
+            previewButton.style.backgroundColor = cleanHex;
+            miniLogo.style.backgroundColor = cleanHex;
+            
+            // Only update hex input if it's not the source of change
+            if (hexInput.value !== hex.replace('#', '').toUpperCase()) {
+                hexInput.value = hex.replace('#', '').toUpperCase();
+            }
+            if (colorPicker.value !== cleanHex) {
+                colorPicker.value = cleanHex;
+            }
+        }
+
+        colorPicker.addEventListener('input', (e) => {
+            updateColors(e.target.value);
+        });
+
+        hexInput.addEventListener('input', (e) => {
+            let val = e.target.value;
+            if (val.length === 6) {
+                updateColors(val);
+            }
+        });
+
+        // Logo upload simulation
+        document.getElementById('logo-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const src = event.target.result;
+                    document.getElementById('brand-logo-preview').src = src;
+                    document.querySelector('#mini-logo img').src = src;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Theme selection micro-interaction
+        document.querySelectorAll('.flex-shrink-0.w-32').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.flex-shrink-0.w-32').forEach(c => {
+                    c.classList.remove('border-primary');
+                    c.classList.add('border-outline-variant');
+                });
+                card.classList.add('border-primary');
+                card.classList.remove('border-outline-variant');
+                
+                // Extract color from the "primary" div in the card
+                const innerColorDiv = card.querySelector('.w-8.h-8');
+                if (innerColorDiv) {
+                    const bgColor = window.getComputedStyle(innerColorDiv).backgroundColor;
+                    const rgb = bgColor.match(/\d+/g);
+                    const hex = "#" + ((1 << 24) + (parseInt(rgb[0]) << 16) + (parseInt(rgb[1]) << 8) + parseInt(rgb[2])).toString(16).slice(1);
+                    updateColors(hex);
+                }
+            });
+        });
+    </script>
+
+
+
+
+</body></html>
