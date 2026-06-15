@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.2 (2026-06-15)
+
+- No changes recorded
+
 ## v0.3.1 (2026-06-15)
 
 ### Added
