@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, copyFileSync, statSync } from 'fs';
 import { join, basename } from 'path';
-import { run, stream } from '../utils/shell.js';
+import { run, runBin, stream } from '../utils/shell.js';
 import { projectPath, androidDir, apkOutputPath, buildsDir } from '../utils/paths.js';
 import { startSpinner, stopSpinner } from '../ui/spinner.js';
 import { log } from '../ui/logger.js';
@@ -52,11 +52,14 @@ export async function gradleBuild() {
   startSpinner('Compiling… (first build ~5 min · cached ~30 s)');
 
   try {
-    await run(
-      './gradlew assembleRelease --quiet --build-cache --parallel --daemon ' +
-        '-Dorg.gradle.jvmargs="-Xmx2g -XX:+UseG1GC"',
-      { cwd: androidPath }
-    );
+    await runBin('./gradlew', [
+      'assembleRelease',
+      '--quiet',
+      '--build-cache',
+      '--parallel',
+      '--daemon',
+      '-Dorg.gradle.jvmargs=-Xmx2g -XX:+UseG1GC',
+    ], { cwd: androidPath });
     stopSpinner(true, 'Gradle build complete');
   } catch (err) {
     stopSpinner(false, 'Gradle build failed');
