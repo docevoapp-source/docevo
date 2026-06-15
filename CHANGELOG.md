@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.1 (2026-06-15)
+
+### Added
+- initial project — Docevo Expo SDK 54 + devo CLI + backend schema
+
+### Other
+- ok +
+
 All notable changes to Docevo will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
