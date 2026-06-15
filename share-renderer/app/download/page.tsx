@@ -3,7 +3,7 @@ import { ChangelogAccordion } from '@/components/ChangelogAccordion';
 import { NotifyForm } from '@/components/NotifyForm';
 import { getLatestAndroidBuild, formatFileSize, formatBuiltAt, generateQrSvg, parseChangelog } from '@/lib/builds';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 const FALLBACK_CHANGELOG = `## Added
 - Catering menu template with per-plate pricing
@@ -22,13 +22,15 @@ export default async function DownloadPage() {
   const version = build?.version ?? '0.3.2';
   const fileSize = build ? formatFileSize(build.file_size) : '32.4 MB';
   const builtAt = build ? formatBuiltAt(build.built_at) : 'June 15, 2026';
-  const downloadUrl = build?.download_url ?? '/download';
+  const downloadUrl = '/download/android';
+  const directUrl = build?.download_url ?? '/download/android';
   const fileName = build?.file_name ?? 'docevo-0.3.2-release.apk';
   const branch = build?.branch ?? null;
   const commitSha = build?.commit_sha ?? null;
   const changelogMd = build?.changelog ?? FALLBACK_CHANGELOG;
   const sections = parseChangelog(changelogMd);
-  const qrSvg = generateQrSvg(downloadUrl);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://docevo.app';
+  const qrSvg = generateQrSvg(`${siteUrl}/download/android`);
   const qrSrc = `data:image/svg+xml;utf8,${encodeURIComponent(qrSvg)}`;
 
   return (

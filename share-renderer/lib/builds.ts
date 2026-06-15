@@ -18,13 +18,17 @@ export interface AppBuild {
   created_at: string;
 }
 
-export async function getLatestAndroidBuild(): Promise<AppBuild | null> {
+export async function getLatestBuild(platform: 'android' | 'ios'): Promise<AppBuild | null> {
   try {
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) return null;
+
     const db = createServiceClient();
     const { data, error } = await db
       .from('app_builds')
       .select('*')
-      .eq('platform', 'android')
+      .eq('platform', platform)
       .eq('build_type', 'release')
       .order('created_at', { ascending: false })
       .limit(1)
@@ -33,6 +37,33 @@ export async function getLatestAndroidBuild(): Promise<AppBuild | null> {
     return data as AppBuild;
   } catch {
     return null;
+  }
+}
+
+export async function getLatestAndroidBuild(): Promise<AppBuild | null> {
+  return getLatestBuild('android');
+}
+
+export async function getLatestIosBuild(): Promise<AppBuild | null> {
+  return getLatestBuild('ios');
+}
+
+export async function getAllBuilds(limit = 20): Promise<AppBuild[]> {
+  try {
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) return [];
+
+    const db = createServiceClient();
+    const { data, error } = await db
+      .from('app_builds')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (error || !data) return [];
+    return data as AppBuild[];
+  } catch {
+    return [];
   }
 }
 

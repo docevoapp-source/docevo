@@ -1,11 +1,12 @@
-import { existsSync, readFileSync } from 'fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
+import { join } from 'path';
 import chalk from 'chalk';
 import { log } from '../ui/logger.js';
 import { showBanner } from '../ui/banner.js';
 import { startSpinner, stopSpinner } from '../ui/spinner.js';
-import { input, password } from '../ui/prompts.js';
+import { input, password, confirm } from '../ui/prompts.js';
 import { loadConfig, saveConfig } from '../utils/config.js';
-import { projectPath } from '../utils/paths.js';
+import { projectPath, buildsDir } from '../utils/paths.js';
 import { run } from '../utils/shell.js';
 import * as supabase from '../integrations/supabase.js';
 
@@ -57,6 +58,22 @@ export function registerDbCommand(program) {
     .action(async () => {
       try {
         await dbSeed();
+      } catch (err) {
+        log.error(err.message);
+        process.exit(1);
+      }
+    });
+
+  cmd
+    .command('push-build')
+    .description('Register a build in Supabase (after standalone upload)')
+    .option('--url <downloadUrl>', 'Download URL (e.g. Google Drive link)')
+    .option('--version <ver>', 'Version string (auto-detected from file name or VERSION file)')
+    .option('--file <path>', 'Path to build file (auto-detects latest)')
+    .option('--platform <platform>', 'Platform: android, ios (auto-detected from file)')
+    .action(async (options) => {
+      try {
+        await dbPushBuild(options);
       } catch (err) {
         log.error(err.message);
         process.exit(1);
@@ -288,5 +305,165 @@ async function dbSeed() {
   }
 
   stopSpinner(true, 'Seed data applied');
+  log.blank();
+}
+
+const BUILD_EXTENSIONS = ['.apk', '.aab', '.ipa'];
+
+function detectPlatformFromFile(name) {
+  if (name.endsWith('.apk') || name.endsWith('.aab')) return 'android';
+  if (name.endsWith('.ipa')) return 'ios';
+  return 'android';
+}
+
+function detectBuildType(name) {
+  if (name.includes('-debug')) return 'debug';
+  return 'release';
+}
+
+async function dbPushBuild(options) {
+  showBanner('Push Build Record');
+  const config = loadConfig();
+
+  if (!supabase.isConfigured(config)) {
+    log.error('Supabase not configured. Run: devo db setup');
+    process.exit(1);
+  }
+
+  // Find build file (.apk / .ipa)
+  let filePath = options.file;
+  let fileName, fileSize;
+
+  if (!filePath) {
+    const dir = buildsDir();
+    if (existsSync(dir)) {
+      const builds = readdirSync(dir)
+        .filter((f) => BUILD_EXTENSIONS.some((ext) => f.endsWith(ext)))
+        .map((f) => ({ name: f, path: join(dir, f), mtime: statSync(join(dir, f)).mtimeMs }))
+        .sort((a, b) => b.mtime - a.mtime);
+      if (builds.length > 0) {
+        filePath = builds[0].path;
+        log.ok(`Found: ${builds[0].name}`);
+      }
+    }
+  }
+
+  if (filePath && existsSync(filePath)) {
+    const stats = statSync(filePath);
+    fileName = filePath.split('/').pop();
+    fileSize = stats.size;
+  }
+
+  // Platform — flag > file detection > prompt
+  let platform = options.platform;
+  if (!platform && fileName) {
+    platform = detectPlatformFromFile(fileName);
+  }
+  if (!platform) {
+    const { select } = await import('../ui/prompts.js');
+    platform = await select('Platform:', [
+      { name: 'android', value: 'android' },
+      { name: 'ios', value: 'ios' },
+    ]);
+  }
+
+  const buildType = fileName ? detectBuildType(fileName) : 'release';
+
+  // Version
+  let version = options.version;
+  if (!version && fileName) {
+    const m = fileName.match(/docevo-(\d+\.\d+\.\d+)/);
+    if (m) version = m[1];
+  }
+  if (!version) {
+    const versionFilePath = projectPath('VERSION');
+    if (existsSync(versionFilePath)) {
+      version = readFileSync(versionFilePath, 'utf-8').trim();
+    }
+  }
+  if (!version) {
+    version = await input('Version:', '');
+    if (!version) {
+      log.error('Version is required');
+      process.exit(1);
+    }
+  }
+
+  // Download URL
+  let downloadUrl = options.url;
+  if (!downloadUrl) {
+    downloadUrl = await input('Download URL (Google Drive / S3 / TestFlight link):', '');
+  }
+
+  // Git info
+  let commitSha = '', branch = '';
+  try {
+    const shaResult = await run('git rev-parse HEAD');
+    commitSha = shaResult.stdout.trim();
+    const branchResult = await run('git branch --show-current');
+    branch = branchResult.stdout.trim();
+  } catch { /* not in git, ok */ }
+
+  // Changelog
+  let changelog = '';
+  const changelogPath = projectPath('CHANGELOG.md');
+  if (existsSync(changelogPath)) {
+    const content = readFileSync(changelogPath, 'utf-8');
+    const versionHeader = content.indexOf(`## ${version}`);
+    if (versionHeader !== -1) {
+      const nextHeader = content.indexOf('\n## ', versionHeader + 1);
+      changelog = content.slice(versionHeader, nextHeader === -1 ? undefined : nextHeader).trim();
+    }
+  }
+
+  // Summary
+  log.blank();
+  log.step('Build record');
+  log.keyValue('Platform', platform);
+  log.keyValue('Build type', buildType);
+  log.keyValue('Version', version);
+  log.keyValue('File', fileName || '(none)');
+  if (fileSize) log.keyValue('Size', `${(fileSize / (1024 * 1024)).toFixed(1)} MB`);
+  log.keyValue('Download', downloadUrl || '(none)');
+  log.keyValue('Branch', branch || '(none)');
+  log.keyValue('Commit', commitSha ? commitSha.slice(0, 8) : '(none)');
+  log.blank();
+
+  const proceed = await confirm('Save to Supabase?', true);
+  if (!proceed) {
+    log.info('Aborted.');
+    return;
+  }
+
+  const defaultFileName = platform === 'ios'
+    ? `docevo-${version}-release.ipa`
+    : `docevo-${version}-release.apk`;
+
+  startSpinner('Saving build record...');
+  try {
+    await supabase.ensureBuildsTable(config);
+    await supabase.insertBuild(config, {
+      version,
+      versionCode: parseInt(version.split('.').pop(), 10) || 1,
+      platform,
+      buildType,
+      fileName: fileName || defaultFileName,
+      fileSize: fileSize || null,
+      downloadUrl: downloadUrl || null,
+      gdriveFileId: null,
+      s3Key: null,
+      commitSha,
+      branch,
+      changelog,
+    });
+    stopSpinner(true, 'Build record saved');
+  } catch (err) {
+    stopSpinner(false, 'Failed');
+    throw err;
+  }
+
+  log.blank();
+  log.ok(`v${version} (${platform}) registered in ${config.supabase.buildsTable}`);
+  log.dim('The download page will now show this build.');
   log.blank();
 }

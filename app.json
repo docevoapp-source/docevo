@@ -2,7 +2,7 @@
   "expo": {
     "name": "Docevo",
     "slug": "docevo",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -20,7 +20,7 @@
       "navigationBarColor": "#FFFFFF",
       "predictiveBackGestureEnabled": false,
       "package": "com.anonymous.docevo",
-      "versionCode": 4
+      "versionCode": 5
     },
     "web": {
       "favicon": "./assets/favicon.png"

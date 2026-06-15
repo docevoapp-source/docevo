@@ -223,13 +223,14 @@ async function ship(options) {
   // Supabase
   if (!options.skipDb && supabase.isConfigured(config)) {
     log.step('Updating build database');
+    const platform = config.project.platforms?.[0] || 'android';
     try {
       await supabase.ensureBuildsTable(config);
       await supabase.insertBuild(config, {
         version: nextVersion,
         versionCode: versionResult.versionCode,
-        platform: 'android',
-        buildType: 'release',
+        platform,
+        buildType: config.android.buildType || 'release',
         fileName: buildResult?.name || `docevo-${nextVersion}-release.apk`,
         fileSize: buildResult?.size || null,
         downloadUrl,
@@ -239,7 +240,7 @@ async function ship(options) {
         branch,
         changelog: changelogText,
       });
-      log.ok('Build record saved');
+      log.ok(`Build record saved (${platform})`);
     } catch (err) {
       log.warn(`DB update failed: ${err.message}`);
     }

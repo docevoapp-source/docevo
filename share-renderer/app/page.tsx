@@ -1,14 +1,14 @@
 import { NavbarClient } from '@/components/NavbarClient';
 import { getLatestAndroidBuild, formatFileSize, formatBuiltAt } from '@/lib/builds';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function LandingPage() {
   const build = await getLatestAndroidBuild();
   const version = build?.version ?? '0.3.2';
   const fileSize = build ? formatFileSize(build.file_size) : '32 MB';
   const updatedLabel = build ? `Updated ${formatBuiltAt(build.built_at)}` : 'Updated today';
-  const androidUrl = build?.download_url ?? '/download';
+  const androidUrl = '/download/android';
 
   return (
     <div style={{ fontFamily: "var(--font-pjs), 'Plus Jakarta Sans', system-ui, sans-serif", background: '#F8F9FB', color: '#434655', minHeight: '100vh', WebkitFontSmoothing: 'antialiased' }}>

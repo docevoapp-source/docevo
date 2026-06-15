@@ -1,12 +1,13 @@
-import { existsSync, readdirSync, statSync } from 'fs';
+import { existsSync, readdirSync, statSync, readFileSync } from 'fs';
 import { join } from 'path';
 import chalk from 'chalk';
 import { log } from '../ui/logger.js';
 import { showBanner } from '../ui/banner.js';
 import { loadConfig } from '../utils/config.js';
-import { buildsDir } from '../utils/paths.js';
+import { buildsDir, projectPath } from '../utils/paths.js';
 import * as gdrive from '../integrations/gdrive.js';
 import * as s3 from '../integrations/s3.js';
+import * as supabase from '../integrations/supabase.js';
 
 export function registerUploadCommand(program) {
   program
@@ -14,6 +15,7 @@ export function registerUploadCommand(program) {
     .description('Upload build artifacts to cloud storage')
     .argument('<target>', 'Upload target: gdrive, s3')
     .option('-f, --file <path>', 'Path to file (defaults to latest build)')
+    .option('-p, --platform <platform>', 'Platform: android, ios (auto-detected from file)')
     .action(async (target, options) => {
       try {
         switch (target) {
@@ -34,6 +36,8 @@ export function registerUploadCommand(program) {
     });
 }
 
+const BUILD_EXTENSIONS = ['.apk', '.aab', '.ipa'];
+
 function findLatestBuild(filePath) {
   if (filePath) {
     if (!existsSync(filePath)) throw new Error(`File not found: ${filePath}`);
@@ -43,14 +47,30 @@ function findLatestBuild(filePath) {
   const dir = buildsDir();
   if (!existsSync(dir)) throw new Error(`No builds directory found. Run: devo build android`);
 
-  const apks = readdirSync(dir)
-    .filter((f) => f.endsWith('.apk'))
+  const builds = readdirSync(dir)
+    .filter((f) => BUILD_EXTENSIONS.some((ext) => f.endsWith(ext)))
     .map((f) => ({ name: f, path: join(dir, f), mtime: statSync(join(dir, f)).mtimeMs }))
     .sort((a, b) => b.mtime - a.mtime);
 
-  if (apks.length === 0) throw new Error('No APK files found in builds/. Run: devo build android');
+  if (builds.length === 0) throw new Error('No build files (.apk/.ipa) found in builds/. Run: devo build android');
 
-  return apks[0].path;
+  return builds[0].path;
+}
+
+function detectPlatformFromFile(fileName) {
+  if (fileName.endsWith('.apk') || fileName.endsWith('.aab')) return 'android';
+  if (fileName.endsWith('.ipa')) return 'ios';
+  return 'android';
+}
+
+function detectBuildType(fileName) {
+  if (fileName.includes('-debug')) return 'debug';
+  return 'release';
+}
+
+function mimeForPlatform(platform) {
+  if (platform === 'ios') return 'application/octet-stream';
+  return 'application/vnd.android.package-archive';
 }
 
 async function uploadGdrive(options) {
@@ -84,8 +104,12 @@ async function uploadGdrive(options) {
   const filePath = findLatestBuild(options.file);
   const fileName = filePath.split('/').pop();
   const fileSize = statSync(filePath).size;
+  const platform = options.platform || detectPlatformFromFile(fileName);
+  const buildType = detectBuildType(fileName);
 
   log.step(`Uploading: ${fileName} (${formatBytes(fileSize)})`);
+  log.keyValue('Platform', platform);
+  log.keyValue('Build type', buildType);
 
   const result = await gdrive.uploadFile(config, filePath, fileName);
 
@@ -94,6 +118,39 @@ async function uploadGdrive(options) {
   log.keyValue('File', result.fileName);
   log.keyValue('Download', chalk.cyan(result.downloadUrl));
   if (result.viewUrl) log.keyValue('View', chalk.dim(result.viewUrl));
+
+  // Auto-register in Supabase if configured
+  if (supabase.isConfigured(config)) {
+    try {
+      const version = detectVersion(fileName);
+      let commitSha = '', branch = '';
+      try {
+        const { run } = await import('../utils/shell.js');
+        commitSha = (await run('git rev-parse HEAD')).stdout.trim();
+        branch = (await run('git branch --show-current')).stdout.trim();
+      } catch { /* not in git */ }
+
+      await supabase.ensureBuildsTable(config);
+      await supabase.insertBuild(config, {
+        version,
+        versionCode: parseInt(version.split('.').pop(), 10) || 1,
+        platform,
+        buildType,
+        fileName,
+        fileSize,
+        downloadUrl: result.downloadUrl,
+        gdriveFileId: result.fileId,
+        s3Key: null,
+        commitSha,
+        branch,
+        changelog: readChangelogForVersion(version),
+      });
+      log.ok(`Build registered in Supabase (${platform})`);
+    } catch (err) {
+      log.warn(`DB registration skipped: ${err.message}`);
+    }
+  }
+
   log.blank();
 }
 
@@ -145,4 +202,22 @@ function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function detectVersion(fileName) {
+  const m = fileName.match(/docevo-(\d+\.\d+\.\d+)/);
+  if (m) return m[1];
+  const versionPath = projectPath('VERSION');
+  if (existsSync(versionPath)) return readFileSync(versionPath, 'utf-8').trim();
+  return '0.0.0';
+}
+
+function readChangelogForVersion(version) {
+  const clPath = projectPath('CHANGELOG.md');
+  if (!existsSync(clPath)) return '';
+  const content = readFileSync(clPath, 'utf-8');
+  const start = content.indexOf(`## ${version}`);
+  if (start === -1) return '';
+  const next = content.indexOf('\n## ', start + 1);
+  return content.slice(start, next === -1 ? undefined : next).trim();
 }
