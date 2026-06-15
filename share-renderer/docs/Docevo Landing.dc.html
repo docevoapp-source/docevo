@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { margin: 0; overflow-x: hidden; }
+  .dv-burger { display: none; }
+  .dv-mobile-menu { display: none; }
+  @media (max-width: 860px) {
+    .dv-nav-links { display: none !important; }
+    .dv-nav-cta { display: none !important; }
+    .dv-burger { display: inline-flex !important; }
+    .dv-mobile-menu { display: flex !important; }
+    .dv-section { padding-top: 56px !important; padding-bottom: 56px !important; padding-left: 20px !important; padding-right: 20px !important; }
+    .dv-pad-x { padding-left: 20px !important; padding-right: 20px !important; }
+    .dv-h1 { font-size: 38px !important; }
+    .dv-features { grid-template-columns: repeat(2, 1fr) !important; }
+    .dv-arrow { display: none !important; }
+    .dv-hero-p { font-size: 16px !important; }
+    .dv-how-step { max-width: 100% !important; }
+  }
+  @media (max-width: 560px) {
+    .dv-features { grid-template-columns: 1fr !important; }
+    .dv-h1 { font-size: 30px !important; }
+    .dv-h2 { font-size: 26px !important; }
+    .dv-social-item { border-left: none !important; }
+    .dv-cta-row { flex-direction: column !important; align-items: stretch !important; }
+    .dv-cta-row a, .dv-cta-row span { justify-content: center !important; }
+    .dv-hero-phone { display: none !important; }
+    .dv-section { padding-top: 44px !important; padding-bottom: 44px !important; }
+  }
+</style>
+</helmet>
+
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #F8F9FB; color: #434655; min-height: 100vh; -webkit-font-smoothing: antialiased;">
+
+  <!-- NAVBAR -->
+  <header ref="{{ setNav }}" style="position: sticky; top: 0; z-index: 50; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; transition: box-shadow 0.2s ease;">
+    <div class="dv-pad-x" style="max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="Docevo Landing.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <div style="width: 34px; height: 34px; border-radius: 10px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;">D</div>
+        <span style="font-size: 20px; font-weight: 700; color: #003FD7; letter-spacing: -0.02em;">Docevo</span>
+      </a>
+      <nav class="dv-nav-links" style="display: flex; align-items: center; gap: 32px;">
+        <a href="Docevo Landing.dc.html#features" style="color: #64748B; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Features</a>
+        <a href="Docevo Download.dc.html" style="color: #64748B; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Download</a>
+        <a href="Docevo About.dc.html" style="color: #64748B; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">About</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <a class="dv-nav-cta" href="Docevo Download.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; background: #003FD7; color: #fff; font-size: 15px; font-weight: 600; border-radius: 12px; text-decoration: none; transition: background 0.15s;" style-hover="background: #2F5AF3;">Download App</a>
+        <button class="dv-burger" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; background: #F8F9FB; border: 1px solid #E2E8F0; color: #191C1E; cursor: pointer;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="dv-mobile-menu" style="flex-direction: column; gap: 4px; padding: 8px 20px 16px; background: #fff;">
+        <a href="Docevo Landing.dc.html#features" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 600; color: #191C1E; text-decoration: none; border-radius: 8px;" style-hover="background: #F8F9FB;">Features</a>
+        <a href="Docevo Download.dc.html" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 600; color: #191C1E; text-decoration: none; border-radius: 8px;" style-hover="background: #F8F9FB;">Download</a>
+        <a href="Docevo About.dc.html" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 600; color: #191C1E; text-decoration: none; border-radius: 8px;" style-hover="background: #F8F9FB;">About</a>
+        <a href="Docevo Download.dc.html" onClick="{{ closeMenu }}" style="margin-top: 6px; display: flex; justify-content: center; padding: 13px; font-size: 16px; font-weight: 700; color: #fff; background: #003FD7; border-radius: 12px; text-decoration: none;">Download App</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- HERO -->
+  <section style="position: relative; overflow: hidden;">
+    <div class="dv-section" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; align-items: center; gap: 56px; flex-wrap: wrap;">
+
+      <div style="flex: 1.45 1 420px; min-width: 320px;">
+        <span style="display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px; background: #EEF2FF; color: #003FD7; font-size: 13px; font-weight: 600; border-radius: 99px;">
+          <span style="width: 7px; height: 7px; border-radius: 99px; background: #22C55E; display: inline-block;"></span>
+          Free for Android
+        </span>
+        <h1 class="dv-h1" style="margin: 20px 0 0; font-size: 52px; line-height: 1.08; font-weight: 800; color: #191C1E; letter-spacing: -0.03em; text-wrap: balance;">Create professional documents in minutes</h1>
+        <p class="dv-hero-p" style="margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: #64748B; max-width: 520px; text-wrap: pretty;">Invoices, quotes, and contracts — right from your phone. Built for photographers, caterers, and service businesses across India.</p>
+
+        <div class="dv-cta-row" style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px;">
+          <a href="{{ androidUrl }}" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; background: #003FD7; color: #fff; font-size: 16px; font-weight: 700; border-radius: 12px; text-decoration: none; box-shadow: 0 8px 20px rgba(0,63,215,0.22); transition: background 0.15s, transform 0.15s;" style-hover="background: #2F5AF3; transform: translateY(-1px);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+            Download for Android
+          </a>
+          <span style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px; background: #FFFFFF; color: #94A3B8; font-size: 16px; font-weight: 600; border: 1px solid #E2E8F0; border-radius: 12px; cursor: not-allowed;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            iOS — Coming Soon
+          </span>
+        </div>
+
+        <p style="margin: 22px 0 0; font-size: 13.5px; color: #94A3B8; font-weight: 500;">Free download &nbsp;·&nbsp; No account needed to start &nbsp;·&nbsp; Works offline</p>
+      </div>
+
+      <!-- PHONE MOCKUP -->
+      <div class="dv-hero-phone" style="flex: 1 1 340px; min-width: 300px; display: flex; justify-content: center; position: relative;">
+        <div style="position: absolute; width: 380px; height: 380px; border-radius: 99px; background: radial-gradient(circle, rgba(47,90,243,0.16), rgba(47,90,243,0) 68%); top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 0;"></div>
+
+        <div style="position: relative; z-index: 1; width: 290px; background: #0F1115; border-radius: 42px; padding: 11px; box-shadow: 0 30px 60px -18px rgba(15,23,42,0.45);">
+          <div style="background: #FFFFFF; border-radius: 32px; overflow: hidden; position: relative;">
+            <!-- notch -->
+            <div style="position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 96px; height: 22px; background: #0F1115; border-radius: 99px; z-index: 2;"></div>
+
+            <!-- invoice document -->
+            <div style="padding: 34px 18px 20px;">
+              <div style="background: #003FD7; border-radius: 12px; padding: 14px 14px; display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,0.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;">D</div>
+                  <span style="color: #fff; font-weight: 700; font-size: 13px;">Docevo</span>
+                </div>
+                <span style="color: rgba(255,255,255,0.85); font-size: 10px; font-weight: 700; letter-spacing: 0.14em;">INVOICE</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+                <div>
+                  <div style="font-size: 8px; color: #94A3B8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">Billed to</div>
+                  <div style="font-size: 11px; color: #191C1E; font-weight: 700; margin-top: 3px;">Anika Sharma</div>
+                  <div style="font-size: 9px; color: #64748B; margin-top: 1px;">Wedding · Jaipur</div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 8px; color: #94A3B8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">Invoice no.</div>
+                  <div style="font-size: 11px; color: #003FD7; font-weight: 700; margin-top: 3px;">INV-2026-001</div>
+                  <div style="font-size: 9px; color: #64748B; margin-top: 1px;">15 Jun 2026</div>
+                </div>
+              </div>
+
+              <div style="margin-top: 16px; border-top: 1px solid #E2E8F0;">
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F1F5F9;">
+                  <span style="font-size: 10px; color: #434655;">Wedding photography</span>
+                  <span style="font-size: 10px; color: #191C1E; font-weight: 600;">₹45,000</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F1F5F9;">
+                  <span style="font-size: 10px; color: #434655;">Pre-wedding shoot</span>
+                  <span style="font-size: 10px; color: #191C1E; font-weight: 600;">₹18,000</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0;">
+                  <span style="font-size: 10px; color: #434655;">Album &amp; prints</span>
+                  <span style="font-size: 10px; color: #191C1E; font-weight: 600;">₹12,000</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 6px; background: #EEF2FF; border-radius: 10px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 10px; color: #003FD7; font-weight: 700;">Total due</span>
+                <span style="font-size: 15px; color: #003FD7; font-weight: 800;">₹75,000</span>
+              </div>
+
+              <div style="margin-top: 12px; display: flex; align-items: center; gap: 6px;">
+                <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 8px; font-weight: 700; color: #22C55E; background: #ECFDF5; padding: 3px 7px; border-radius: 99px;">● PAID</span>
+                <span style="font-size: 8px; color: #94A3B8;">via UPI · 15 Jun</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF BAR -->
+  <section style="background: #FFFFFF; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
+    <div class="dv-pad-x" style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+      <div style="flex: 1 1 240px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 11px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><line x1="9" y1="9" x2="9" y2="9"/><line x1="9" y1="13" x2="9" y2="13"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 19px; font-weight: 800; color: #191C1E; line-height: 1;">500+</div>
+          <div style="font-size: 13px; color: #64748B; margin-top: 3px;">businesses</div>
+        </div>
+      </div>
+      <div class="dv-social-item" style="flex: 1 1 240px; display: flex; align-items: center; justify-content: center; gap: 12px; border-left: 1px solid #E2E8F0;">
+        <div style="width: 40px; height: 40px; border-radius: 11px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 19px; font-weight: 800; color: #191C1E; line-height: 1;">10,000+</div>
+          <div style="font-size: 13px; color: #64748B; margin-top: 3px;">documents created</div>
+        </div>
+      </div>
+      <div class="dv-social-item" style="flex: 1 1 240px; display: flex; align-items: center; justify-content: center; gap: 12px; border-left: 1px solid #E2E8F0;">
+        <div style="width: 40px; height: 40px; border-radius: 11px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m2 2 20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" y1="20" x2="12" y2="20"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 19px; font-weight: 800; color: #191C1E; line-height: 1;">Offline</div>
+          <div style="font-size: 13px; color: #64748B; margin-top: 3px;">works anywhere</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="dv-section" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px;">
+    <div style="text-align: center; max-width: 640px; margin: 0 auto;">
+      <h2 class="dv-h2" style="margin: 0; font-size: 34px; font-weight: 800; color: #191C1E; letter-spacing: -0.02em; text-wrap: balance;">Everything you need to run your business</h2>
+      <p style="margin: 14px 0 0; font-size: 17px; color: #64748B;">From the first quote to the final invoice — all in your pocket.</p>
+    </div>
+
+    <div class="dv-features" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px;">
+
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px; transition: box-shadow 0.18s, transform 0.18s;" style-hover="box-shadow: 0 14px 34px -16px rgba(15,23,42,0.22); transform: translateY(-3px);">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">Professional templates</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Photography, catering, events &amp; more — ready to use out of the box.</p>
+      </div>
+
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px; transition: box-shadow 0.18s, transform 0.18s;" style-hover="box-shadow: 0 14px 34px -16px rgba(15,23,42,0.22); transform: translateY(-3px);">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">Quick creation</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Fill in client details and generate a polished document in seconds.</p>
+      </div>
+
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px; transition: box-shadow 0.18s, transform 0.18s;" style-hover="box-shadow: 0 14px 34px -16px rgba(15,23,42,0.22); transform: translateY(-3px);">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5L9 20"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">Custom branding</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Your logo and colours on every document you send out.</p>
+      </div>
+
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px; transition: box-shadow 0.18s, transform 0.18s;" style-hover="box-shadow: 0 14px 34px -16px rgba(15,23,42,0.22); transform: translateY(-3px);">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m2 2 20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" y1="20" x2="12" y2="20"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">Offline first</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Works without internet and syncs automatically when you reconnect.</p>
+      </div>
+
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px; transition: box-shadow 0.18s, transform 0.18s;" style-hover="box-shadow: 0 14px 34px -16px rgba(15,23,42,0.22); transform: translateY(-3px);">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">PDF export &amp; share</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Send via WhatsApp, email, or download instantly as a clean PDF.</p>
+      </div>
+
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px; transition: box-shadow 0.18s, transform 0.18s;" style-hover="box-shadow: 0 14px 34px -16px rgba(15,23,42,0.22); transform: translateY(-3px);">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">Smart numbering</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Auto-numbered INV-2026-001, QUO-2026-042 — never a duplicate.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="background: #FFFFFF; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
+    <div class="dv-section" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px;">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto;">
+        <h2 class="dv-h2" style="margin: 0; font-size: 34px; font-weight: 800; color: #191C1E; letter-spacing: -0.02em;">Start creating in 3 steps</h2>
+        <p style="margin: 14px 0 0; font-size: 17px; color: #64748B;">No training, no setup. Your first document is minutes away.</p>
+      </div>
+
+      <div style="display: flex; align-items: flex-start; justify-content: center; gap: 8px; margin-top: 52px; flex-wrap: wrap;">
+
+        <div style="flex: 1 1 240px; max-width: 300px; text-align: center;">
+          <div style="width: 60px; height: 60px; margin: 0 auto; border-radius: 99px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; box-shadow: 0 10px 24px -8px rgba(0,63,215,0.45);">1</div>
+          <h3 style="margin: 20px 0 0; font-size: 19px; font-weight: 700; color: #191C1E;">Pick a template</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Choose an invoice, quote, or contract built for your trade.</p>
+        </div>
+
+        <div class="dv-arrow" style="flex: 0 0 auto; align-self: flex-start; padding-top: 24px; color: #CBD5E1;">
+          <svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="2" y1="12" x2="34" y2="12"/><polyline points="27 5 34 12 27 19"/></svg>
+        </div>
+
+        <div style="flex: 1 1 240px; max-width: 300px; text-align: center;">
+          <div style="width: 60px; height: 60px; margin: 0 auto; border-radius: 99px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; box-shadow: 0 10px 24px -8px rgba(0,63,215,0.45);">2</div>
+          <h3 style="margin: 20px 0 0; font-size: 19px; font-weight: 700; color: #191C1E;">Fill client details</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Add the client, line items, and amounts. Totals calculate themselves.</p>
+        </div>
+
+        <div class="dv-arrow" style="flex: 0 0 auto; align-self: flex-start; padding-top: 24px; color: #CBD5E1;">
+          <svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="2" y1="12" x2="34" y2="12"/><polyline points="27 5 34 12 27 19"/></svg>
+        </div>
+
+        <div style="flex: 1 1 240px; max-width: 300px; text-align: center;">
+          <div style="width: 60px; height: 60px; margin: 0 auto; border-radius: 99px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; box-shadow: 0 10px 24px -8px rgba(0,63,215,0.45);">3</div>
+          <h3 style="margin: 20px 0 0; font-size: 19px; font-weight: 700; color: #191C1E;">Share with client</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Export a PDF and send it over WhatsApp or email in one tap.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD CTA -->
+  <section id="download" style="background: #003FD7; position: relative; overflow: hidden;">
+    <div style="position: absolute; width: 520px; height: 520px; border-radius: 99px; background: radial-gradient(circle, rgba(47,90,243,0.55), rgba(47,90,243,0) 70%); top: -180px; right: -120px;"></div>
+    <div class="dv-section" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; text-align: center; position: relative; z-index: 1;">
+      <h2 class="dv-h2" style="margin: 0; font-size: 38px; font-weight: 800; color: #fff; letter-spacing: -0.02em; text-wrap: balance;">Ready to save hours every week?</h2>
+      <p style="margin: 16px auto 0; font-size: 18px; color: rgba(255,255,255,0.85); max-width: 520px;">Download Docevo free for Android. iOS coming soon.</p>
+      <a href="{{ androidUrl }}" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; margin-top: 32px; background: #FFFFFF; color: #003FD7; font-size: 16px; font-weight: 700; border-radius: 12px; text-decoration: none; box-shadow: 0 12px 30px -8px rgba(0,0,0,0.3); transition: transform 0.15s;" style-hover="transform: translateY(-2px);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><line x1="5" y1="21" x2="19" y2="21"/></svg>
+        Download for Android
+      </a>
+      <p style="margin: 18px 0 0; font-size: 13.5px; color: rgba(255,255,255,0.7); font-weight: 500;">Latest: v{{ version }} &nbsp;·&nbsp; {{ fileSize }} &nbsp;·&nbsp; {{ updatedLabel }}</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer" style="background: #F8F9FB;">
+    <div class="dv-pad-x" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 0;">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+
+        <div style="flex: 1 1 260px; max-width: 320px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 34px; height: 34px; border-radius: 10px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;">D</div>
+            <span style="font-size: 20px; font-weight: 700; color: #003FD7; letter-spacing: -0.02em;">Docevo</span>
+          </div>
+          <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.55; color: #64748B; max-width: 280px;">Professional documents in minutes — built for India's service businesses.</p>
+        </div>
+
+        <div style="flex: 0 1 auto;">
+          <div style="font-size: 13px; font-weight: 700; color: #191C1E; text-transform: uppercase; letter-spacing: 0.06em;">Product</div>
+          <div style="display: flex; flex-direction: column; gap: 11px; margin-top: 16px;">
+            <a href="Docevo Landing.dc.html#features" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Features</a>
+            <a href="Docevo Landing.dc.html#how" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">How it works</a>
+            <a href="Docevo Download.dc.html" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Download</a>
+          </div>
+        </div>
+
+        <div style="flex: 0 1 auto;">
+          <div style="font-size: 13px; font-weight: 700; color: #191C1E; text-transform: uppercase; letter-spacing: 0.06em;">Company</div>
+          <div style="display: flex; flex-direction: column; gap: 11px; margin-top: 16px;">
+            <a href="Docevo About.dc.html" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">About</a>
+            <a href="#" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Privacy Policy</a>
+            <a href="#" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Terms of Service</a>
+          </div>
+        </div>
+
+        <div style="flex: 0 1 auto;">
+          <div style="font-size: 13px; font-weight: 700; color: #191C1E; text-transform: uppercase; letter-spacing: 0.06em;">Contact</div>
+          <div style="display: flex; flex-direction: column; gap: 11px; margin-top: 16px;">
+            <a href="/cdn-cgi/l/email-protection#38505d545457785c575b5d4e5716594848" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;"><span class="__cf_email__" data-cfemail="2149444d4d4e61454e4244574e0f405151">[email&#160;protected]</span></a>
+            <a href="#" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">WhatsApp support</a>
+            <a href="#" style="font-size: 15px; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Contact us</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 48px; border-top: 1px solid #E2E8F0; padding: 22px 0 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13.5px; color: #94A3B8;">© 2026 Docevo. Made in India 🇮🇳 for service businesses.</span>
+        <div style="display: flex; gap: 22px;">
+          <a href="#" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Privacy</a>
+          <a href="#" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Terms</a>
+          <a href="#" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 3000 },
+  &quot;version&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;0.3.1&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;fileSize&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;32 MB&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;updatedLabel&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Updated today&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;androidUrl&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;#download&quot;, &quot;tsType&quot;: &quot;string&quot; }
+}">
+class Component extends DCLogic {
+  state = { mobileOpen: false };
+  componentDidMount() {
+    this._onScroll = () => {
+      const el = this._nav;
+      if (!el) return;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      el.style.boxShadow = y > 8 ? '0 6px 20px -8px rgba(15,23,42,0.18)' : 'none';
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+  renderVals() {
+    return {
+      setNav: (el) => { this._nav = el; },
+      mobileOpen: this.state.mobileOpen,
+      toggleMenu: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
+      closeMenu: () => this.setState({ mobileOpen: false }),
+      version: this.props.version ?? '0.3.1',
+      fileSize: this.props.fileSize ?? '32 MB',
+      updatedLabel: this.props.updatedLabel ?? 'Updated today',
+      androidUrl: this.props.androidUrl ?? '#download',
+    };
+  }
+}
+</script>
+</body>
+</html>

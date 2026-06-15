@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { margin: 0; overflow-x: hidden; }
+  .dv-burger { display: none; }
+  .dv-mobile-menu { display: none; }
+  @media (max-width: 860px) {
+    .dv-nav-links { display: none !important; }
+    .dv-nav-cta { display: none !important; }
+    .dv-burger { display: inline-flex !important; }
+    .dv-mobile-menu { display: flex !important; }
+    .dv-section { padding-top: 40px !important; padding-bottom: 40px !important; padding-left: 20px !important; padding-right: 20px !important; }
+    .dv-pad-x { padding-left: 20px !important; padding-right: 20px !important; }
+    .dv-platforms { grid-template-columns: 1fr !important; }
+    .dv-h1 { font-size: 30px !important; }
+  }
+  @media (max-width: 600px) {
+    .dv-trust { grid-template-columns: 1fr !important; }
+    .dv-install-step { flex-direction: row !important; }
+  }
+  @media (max-width: 400px) {
+    .dv-notify-row { flex-direction: column !important; }
+    .dv-notify-row input, .dv-notify-row button { width: 100% !important; }
+  }
+</style>
+</helmet>
+
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #F8F9FB; color: #434655; min-height: 100vh; -webkit-font-smoothing: antialiased;">
+
+  <!-- NAVBAR -->
+  <header ref="{{ setNav }}" style="position: sticky; top: 0; z-index: 50; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; transition: box-shadow 0.2s ease;">
+    <div class="dv-pad-x" style="max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="Docevo Landing.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <div style="width: 34px; height: 34px; border-radius: 10px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;">D</div>
+        <span style="font-size: 20px; font-weight: 700; color: #003FD7; letter-spacing: -0.02em;">Docevo</span>
+      </a>
+      <nav class="dv-nav-links" style="display: flex; align-items: center; gap: 32px;">
+        <a href="Docevo Landing.dc.html#features" style="color: #64748B; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Features</a>
+        <a href="Docevo Download.dc.html" style="color: #003FD7; font-size: 15px; font-weight: 700; text-decoration: none; border-bottom: 2px solid #003FD7; padding-bottom: 2px;">Download</a>
+        <a href="Docevo About.dc.html" style="color: #64748B; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">About</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <a class="dv-nav-cta" href="#android" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; background: #003FD7; color: #fff; font-size: 15px; font-weight: 600; border-radius: 12px; text-decoration: none; transition: background 0.15s;" style-hover="background: #2F5AF3;">Download App</a>
+        <button class="dv-burger" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; background: #F8F9FB; border: 1px solid #E2E8F0; color: #191C1E; cursor: pointer;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="dv-mobile-menu" style="flex-direction: column; gap: 4px; padding: 8px 20px 16px; background: #fff;">
+        <a href="Docevo Landing.dc.html#features" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 600; color: #191C1E; text-decoration: none; border-radius: 8px;" style-hover="background: #F8F9FB;">Features</a>
+        <a href="Docevo Download.dc.html" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 700; color: #003FD7; text-decoration: none; border-radius: 8px;">Download</a>
+        <a href="Docevo About.dc.html" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 600; color: #191C1E; text-decoration: none; border-radius: 8px;" style-hover="background: #F8F9FB;">About</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="dv-section" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 12px; text-align: center;">
+    <a href="Docevo Landing.dc.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #64748B; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to home
+    </a>
+    <h1 class="dv-h1" style="margin: 22px 0 0; font-size: 44px; font-weight: 800; color: #191C1E; letter-spacing: -0.03em;">Download Docevo</h1>
+    <p style="margin: 14px auto 0; font-size: 18px; color: #64748B; max-width: 460px;">Free for Android. iOS coming soon.</p>
+  </section>
+
+  <!-- PLATFORM CARDS -->
+  <section class="dv-section" style="max-width: 920px; margin: 0 auto; padding: 32px 32px 0;">
+    <div class="dv-platforms" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
+
+      <!-- ANDROID CARD -->
+      <div id="android" style="background: #fff; border: 1px solid #E2E8F0; border-top: 4px solid #003FD7; border-radius: 14px; padding: 26px; box-shadow: 0 16px 40px -24px rgba(15,23,42,0.3);">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <div style="width: 42px; height: 42px; border-radius: 11px; background: #ECFDF5; color: #22C55E; display: flex; align-items: center; justify-content: center;">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+            </div>
+            <span style="font-size: 20px; font-weight: 700; color: #191C1E;">Android</span>
+          </div>
+          <span style="font-size: 13px; font-weight: 700; color: #003FD7; background: #EEF2FF; padding: 5px 12px; border-radius: 99px;">v{{ version }}</span>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 18px; font-size: 13px; color: #64748B;">
+          <span style="display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            {{ builtAt }}
+          </span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+            {{ fileSize }}
+          </span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+            Android 7.0+
+          </span>
+        </div>
+
+        <a href="{{ downloadUrl }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 20px; background: #003FD7; color: #fff; font-size: 16px; font-weight: 700; border-radius: 12px; text-decoration: none; box-shadow: 0 8px 20px rgba(0,63,215,0.22); transition: background 0.15s;" style-hover="background: #2F5AF3;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><line x1="5" y1="21" x2="19" y2="21"/></svg>
+          Download APK
+        </a>
+        <p style="margin: 12px 0 0; text-align: center; font-size: 12.5px; color: #94A3B8;">Direct APK download from Google Drive · Free</p>
+
+        <div style="height: 1px; background: #E2E8F0; margin: 22px 0;"></div>
+
+        <!-- changelog accordion -->
+        <button onClick="{{ toggleLog }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;">
+          <span style="font-size: 15px; font-weight: 700; color: #191C1E;">What's new in v{{ version }}</span>
+          <span ref="{{ setChevron }}" style="display: inline-flex; color: #64748B; transition: transform 0.2s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <sc-if value="{{ logOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #22C55E; text-transform: uppercase; letter-spacing: 0.06em;">Added</div>
+              <ul style="margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px;">
+                <li style="font-size: 14px; line-height: 1.5; color: #434655;">Catering menu template with per-plate pricing</li>
+                <li style="font-size: 14px; line-height: 1.5; color: #434655;">UPI QR auto-attached to every invoice</li>
+              </ul>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #003FD7; text-transform: uppercase; letter-spacing: 0.06em;">Changed</div>
+              <ul style="margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px;">
+                <li style="font-size: 14px; line-height: 1.5; color: #434655;">Faster PDF export — roughly 2× quicker on older phones</li>
+              </ul>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #F59E0B; text-transform: uppercase; letter-spacing: 0.06em;">Fixed</div>
+              <ul style="margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px;">
+                <li style="font-size: 14px; line-height: 1.5; color: #434655;">Logo occasionally blurred on shared documents</li>
+                <li style="font-size: 14px; line-height: 1.5; color: #434655;">Totals not refreshing after deleting a line item</li>
+              </ul>
+            </div>
+            <div style="font-size: 12px; color: #94A3B8; padding-top: 4px; border-top: 1px solid #F1F5F9;">
+              {{ fileName }} · {{ branch }} · {{ commitSha }}
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="height: 1px; background: #E2E8F0; margin: 22px 0;"></div>
+
+        <!-- QR -->
+        <div style="text-align: center;">
+          <div style="font-size: 13px; color: #64748B; font-weight: 600;">Scan to download on your phone</div>
+          <div style="display: inline-block; margin-top: 12px; padding: 12px; background: #fff; border: 1px solid #E2E8F0; border-radius: 12px;">
+            <img src="{{ qrSrc }}" alt="QR code to download Docevo" width="148" height="148" style="display: block; width: 148px; height: 148px; image-rendering: pixelated;">
+          </div>
+        </div>
+      </div>
+
+      <!-- iOS CARD -->
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-top: 4px solid #E2E8F0; border-radius: 14px; padding: 26px; opacity: 0.92;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <div style="width: 42px; height: 42px; border-radius: 11px; background: #F1F5F9; color: #94A3B8; display: flex; align-items: center; justify-content: center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.36 12.78c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.73 2.21 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.69.71 2.85.69 1.18-.02 1.92-1.08 2.64-2.14.83-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.48zM14.2 6.02c.6-.73 1.01-1.74.9-2.75-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+            </div>
+            <span style="font-size: 20px; font-weight: 700; color: #64748B;">iOS</span>
+          </div>
+          <span style="font-size: 13px; font-weight: 700; color: #64748B; background: #F1F5F9; padding: 5px 12px; border-radius: 99px;">Coming soon</span>
+        </div>
+
+        <p style="margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: #64748B;">We're working on the iOS version. Sign up to be notified the moment it launches on the App Store.</p>
+
+        <div class="dv-notify-row" style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+          <input type="email" placeholder="you@email.com" value="{{ email }}" onInput="{{ onEmail }}" style="flex: 1 1 160px; height: 48px; padding: 0 14px; font-family: inherit; font-size: 15px; color: #191C1E; background: #F8F9FB; border: 1px solid #E2E8F0; border-radius: 12px; outline: none;">
+          <button onClick="{{ notify }}" style="height: 48px; padding: 0 20px; font-family: inherit; font-size: 15px; font-weight: 700; color: #003FD7; background: #fff; border: 1px solid #003FD7; border-radius: 12px; cursor: pointer; transition: background 0.15s;" style-hover="background: #EEF2FF;">Notify me</button>
+        </div>
+        <sc-if value="{{ notified }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 12px 0 0; font-size: 13px; font-weight: 600; color: #22C55E; display: flex; align-items: center; gap: 6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            You're on the list — we'll email you at launch.
+          </p>
+        </sc-if>
+        <p style="margin: 12px 0 0; font-size: 12.5px; color: #94A3B8;">No spam. Just one email when we launch.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INSTALLATION GUIDE -->
+  <section class="dv-section" style="max-width: 920px; margin: 0 auto; padding: 56px 32px 0;">
+    <h2 style="margin: 0; font-size: 26px; font-weight: 800; color: #191C1E; letter-spacing: -0.02em;">How to install on Android</h2>
+    <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 24px;">
+      <div style="display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 20px;">
+        <div style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 99px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;">1</div>
+        <div style="font-size: 15px; color: #434655;">Tap <strong style="color: #191C1E;">Download APK</strong> above.</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 20px;">
+        <div style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 99px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;">2</div>
+        <div style="font-size: 15px; color: #434655;">Open the downloaded file on your phone.</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 20px;">
+        <div style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 99px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;">3</div>
+        <div style="font-size: 15px; color: #434655;">If prompted, tap <strong style="color: #191C1E;">Allow from this source</strong> in settings.</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 20px;">
+        <div style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 99px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;">4</div>
+        <div style="font-size: 15px; color: #434655;">Follow the installation steps.</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 20px;">
+        <div style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 99px; background: #22C55E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;">5</div>
+        <div style="font-size: 15px; color: #434655;">Open Docevo and start creating!</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 14px; margin-top: 20px; background: #EEF2FF; border: 1px solid #DCE5FF; border-radius: 14px; padding: 18px 20px;">
+      <div style="flex: 0 0 auto; color: #003FD7;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8"/></svg>
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 700; color: #003FD7;">Why APK?</div>
+        <p style="margin: 5px 0 0; font-size: 14px; line-height: 1.55; color: #434655;">Docevo isn't on Google Play yet. Direct APK install is safe — it's the same file we build and sign ourselves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST SIGNALS -->
+  <section class="dv-section" style="max-width: 920px; margin: 0 auto; padding: 56px 32px 0;">
+    <div class="dv-trust" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px; text-align: center;">
+        <div style="width: 44px; height: 44px; margin: 0 auto; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div style="margin-top: 14px; font-size: 15px; font-weight: 700; color: #191C1E;">Safe &amp; secure</div>
+        <p style="margin: 5px 0 0; font-size: 13.5px; color: #64748B;">APK signed with our own key.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px; text-align: center;">
+        <div style="width: 44px; height: 44px; margin: 0 auto; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+        </div>
+        <div style="margin-top: 14px; font-size: 15px; font-weight: 700; color: #191C1E;">Completely free</div>
+        <p style="margin: 5px 0 0; font-size: 13.5px; color: #64748B;">No hidden charges, ever.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px; text-align: center;">
+        <div style="width: 44px; height: 44px; margin: 0 auto; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m2 2 20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/></svg>
+        </div>
+        <div style="margin-top: 14px; font-size: 15px; font-weight: 700; color: #191C1E;">Offline ready</div>
+        <p style="margin: 5px 0 0; font-size: 13.5px; color: #64748B;">Works without internet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #F8F9FB; margin-top: 64px;">
+    <div class="dv-pad-x" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 0;">
+      <div style="border-top: 1px solid #E2E8F0; padding: 28px 0; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13.5px; color: #94A3B8;">© 2026 Docevo. Made in India 🇮🇳 for service businesses.</span>
+        <div style="display: flex; gap: 22px;">
+          <a href="Docevo About.dc.html" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">About</a>
+          <a href="#" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Privacy</a>
+          <a href="#" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1000, &quot;height&quot;: 2400 },
+  &quot;version&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;0.3.1&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;fileSize&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;32.4 MB&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;builtAt&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;June 15, 2026&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;fileName&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;docevo-0.3.1-release.apk&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;branch&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;release/0.3.1&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;commitSha&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;ed885ea&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;downloadUrl&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://drive.google.com/uc?export=download&amp;id=docevo&quot;, &quot;tsType&quot;: &quot;string&quot; }
+}">
+class Component extends DCLogic {
+  state = { mobileOpen: false, logOpen: false, notified: false, email: '' };
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const el = this._nav;
+      if (!el) return;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      el.style.boxShadow = y > 8 ? '0 6px 20px -8px rgba(15,23,42,0.18)' : 'none';
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+
+  syncChevron() {
+    if (this._chev) this._chev.style.transform = this.state.logOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+  componentDidUpdate() { this.syncChevron(); }
+
+  qrDataUri() {
+    // Lightweight decorative QR-style matrix rendered as an SVG data URI.
+    const url = this.props.downloadUrl ?? 'https://docevo.app/download';
+    let h = 2166136261;
+    for (let i = 0; i < url.length; i++) { h ^= url.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const N = 21, cell = 7, quiet = 1, dim = (N + quiet * 2) * cell;
+    const on = (x, y) => {
+      const k = (x * 928371 + y * 1299721 + (h >>> 0));
+      return ((k ^ (k >>> 7) ^ (h >> ((x + y) % 13))) & 3) === 0;
+    };
+    let rects = '';
+    const finder = (ox, oy) => {
+      for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
+        const edge = x === 0 || x === 6 || y === 0 || y === 6;
+        const core = x >= 2 && x <= 4 && y >= 2 && y <= 4;
+        if (edge || core) rects += `<rect x="${(ox + x + quiet) * cell}" y="${(oy + y + quiet) * cell}" width="${cell}" height="${cell}"/>`;
+      }
+    };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const inFinder = (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+      if (inFinder) continue;
+      if (on(x, y)) rects += `<rect x="${(x + quiet) * cell}" y="${(y + quiet) * cell}" width="${cell}" height="${cell}"/>`;
+    }
+    finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${dim}" height="${dim}" viewBox="0 0 ${dim} ${dim}"><rect width="${dim}" height="${dim}" fill="#fff"/><g fill="#191C1E">${rects}</g></svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  renderVals() {
+    return {
+      setNav: (el) => { this._nav = el; },
+      setChevron: (el) => { this._chev = el; this.syncChevron(); },
+      mobileOpen: this.state.mobileOpen,
+      toggleMenu: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
+      closeMenu: () => this.setState({ mobileOpen: false }),
+      logOpen: this.state.logOpen,
+      toggleLog: () => this.setState(s => ({ logOpen: !s.logOpen })),
+      notified: this.state.notified,
+      email: this.state.email,
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      notify: () => { if (/.+@.+\..+/.test(this.state.email)) this.setState({ notified: true }); },
+      qrSrc: this.qrDataUri(),
+      version: this.props.version ?? '0.3.1',
+      fileSize: this.props.fileSize ?? '32.4 MB',
+      builtAt: this.props.builtAt ?? 'June 15, 2026',
+      fileName: this.props.fileName ?? 'docevo-0.3.1-release.apk',
+      branch: this.props.branch ?? 'release/0.3.1',
+      commitSha: this.props.commitSha ?? 'ed885ea',
+      downloadUrl: this.props.downloadUrl ?? 'https://drive.google.com/uc?export=download&id=docevo',
+    };
+  }
+}
+</script>
+</body>
+</html>

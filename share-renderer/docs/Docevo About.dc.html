@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { margin: 0; overflow-x: hidden; }
+  .dv-burger { display: none; }
+  .dv-mobile-menu { display: none; }
+  @media (max-width: 860px) {
+    .dv-nav-links { display: none !important; }
+    .dv-nav-cta { display: none !important; }
+    .dv-burger { display: inline-flex !important; }
+    .dv-mobile-menu { display: flex !important; }
+    .dv-section { padding-top: 48px !important; padding-bottom: 48px !important; padding-left: 20px !important; padding-right: 20px !important; }
+    .dv-pad-x { padding-left: 20px !important; padding-right: 20px !important; }
+    .dv-h1 { font-size: 32px !important; }
+    .dv-h2 { font-size: 25px !important; }
+    .dv-story { grid-template-columns: 1fr !important; }
+    .dv-values { grid-template-columns: 1fr 1fr !important; }
+    .dv-stats { grid-template-columns: repeat(2, 1fr) !important; }
+    .dv-cta-inner { padding: 36px 20px !important; }
+    .dv-india-banner { flex-direction: column !important; align-items: flex-start !important; }
+  }
+  @media (max-width: 480px) {
+    .dv-values { grid-template-columns: 1fr !important; }
+    .dv-stats { grid-template-columns: repeat(2, 1fr) !important; }
+    .dv-h1 { font-size: 28px !important; }
+    .dv-h2 { font-size: 22px !important; }
+    .dv-section { padding-top: 36px !important; padding-bottom: 36px !important; }
+  }
+</style>
+</helmet>
+
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #F8F9FB; color: #434655; min-height: 100vh; -webkit-font-smoothing: antialiased;">
+
+  <!-- NAVBAR -->
+  <header ref="{{ setNav }}" style="position: sticky; top: 0; z-index: 50; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; transition: box-shadow 0.2s ease;">
+    <div class="dv-pad-x" style="max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="Docevo Landing.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <div style="width: 34px; height: 34px; border-radius: 10px; background: #003FD7; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;">D</div>
+        <span style="font-size: 20px; font-weight: 700; color: #003FD7; letter-spacing: -0.02em;">Docevo</span>
+      </a>
+      <nav class="dv-nav-links" style="display: flex; align-items: center; gap: 32px;">
+        <a href="Docevo Landing.dc.html#features" style="color: #64748B; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Features</a>
+        <a href="Docevo Download.dc.html" style="color: #64748B; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Download</a>
+        <a href="Docevo About.dc.html" style="color: #003FD7; font-size: 15px; font-weight: 700; text-decoration: none; border-bottom: 2px solid #003FD7; padding-bottom: 2px;">About</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <a class="dv-nav-cta" href="Docevo Download.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; background: #003FD7; color: #fff; font-size: 15px; font-weight: 600; border-radius: 12px; text-decoration: none; transition: background 0.15s;" style-hover="background: #2F5AF3;">Download App</a>
+        <button class="dv-burger" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; background: #F8F9FB; border: 1px solid #E2E8F0; color: #191C1E; cursor: pointer;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="dv-mobile-menu" style="flex-direction: column; gap: 4px; padding: 8px 20px 16px; background: #fff;">
+        <a href="Docevo Landing.dc.html#features" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 600; color: #191C1E; text-decoration: none; border-radius: 8px;" style-hover="background: #F8F9FB;">Features</a>
+        <a href="Docevo Download.dc.html" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 600; color: #191C1E; text-decoration: none; border-radius: 8px;" style-hover="background: #F8F9FB;">Download</a>
+        <a href="Docevo About.dc.html" onClick="{{ closeMenu }}" style="padding: 12px 8px; font-size: 16px; font-weight: 700; color: #003FD7; text-decoration: none; border-radius: 8px;">About</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- HERO -->
+  <section class="dv-section" style="max-width: 800px; margin: 0 auto; padding: 80px 32px 0; text-align: center;">
+    <span style="display: inline-flex; align-items: center; height: 30px; padding: 0 14px; background: #EEF2FF; color: #003FD7; font-size: 13px; font-weight: 600; border-radius: 99px;">Our story</span>
+    <h1 class="dv-h1" style="margin: 20px 0 0; font-size: 46px; line-height: 1.1; font-weight: 800; color: #191C1E; letter-spacing: -0.03em; text-wrap: balance;">Paperwork shouldn't slow down small businesses</h1>
+    <p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: #64748B; max-width: 600px; text-wrap: pretty;">Docevo started with a simple frustration: India's photographers, caterers, and event teams do brilliant work, then lose hours wrestling with invoices and quotes in spreadsheets and chat apps. We thought that deserved better.</p>
+  </section>
+
+  <!-- STATS -->
+  <section class="dv-section" style="max-width: 1000px; margin: 0 auto; padding: 56px 32px 0;">
+    <div class="dv-stats" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 24px; text-align: center;">
+        <div style="font-size: 30px; font-weight: 800; color: #003FD7; line-height: 1;">500+</div>
+        <div style="margin-top: 8px; font-size: 14px; color: #64748B;">businesses onboard</div>
+      </div>
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 24px; text-align: center;">
+        <div style="font-size: 30px; font-weight: 800; color: #003FD7; line-height: 1;">10k+</div>
+        <div style="margin-top: 8px; font-size: 14px; color: #64748B;">documents created</div>
+      </div>
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 24px; text-align: center;">
+        <div style="font-size: 30px; font-weight: 800; color: #003FD7; line-height: 1;">12</div>
+        <div style="margin-top: 8px; font-size: 14px; color: #64748B;">states &amp; counting</div>
+      </div>
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 24px; text-align: center;">
+        <div style="font-size: 30px; font-weight: 800; color: #003FD7; line-height: 1;">100%</div>
+        <div style="margin-top: 8px; font-size: 14px; color: #64748B;">free to start</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY / MISSION -->
+  <section class="dv-section" style="max-width: 1000px; margin: 0 auto; padding: 72px 32px 0;">
+    <div class="dv-story" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+      <div>
+        <h2 class="dv-h2" style="margin: 0; font-size: 30px; font-weight: 800; color: #191C1E; letter-spacing: -0.02em;">Built for the way India's service businesses actually work</h2>
+        <p style="margin: 18px 0 0; font-size: 16px; line-height: 1.65; color: #64748B;">Most billing tools are designed for offices with steady wi-fi and a desktop. Our users run their business from a phone, often on the move, sometimes with no signal at all — at a wedding venue, a banquet hall, or a client's home.</p>
+        <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: #64748B;">So we built Docevo offline-first, in your pocket, in plain language. Pick a template, fill in the details, and send a clean PDF over WhatsApp before you've left the venue.</p>
+      </div>
+      <!-- illustration placeholder -->
+      <div style="background: repeating-linear-gradient(45deg, #EEF2FF, #EEF2FF 12px, #F8F9FB 12px, #F8F9FB 24px); border: 1px solid #E2E8F0; border-radius: 16px; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: 'SF Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #64748B; background: #fff; padding: 6px 12px; border-radius: 8px; border: 1px solid #E2E8F0;">team / product photo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="dv-section" style="max-width: 1000px; margin: 0 auto; padding: 72px 32px 0;">
+    <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+      <h2 class="dv-h2" style="margin: 0; font-size: 30px; font-weight: 800; color: #191C1E; letter-spacing: -0.02em;">What we believe</h2>
+    </div>
+    <div class="dv-values" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px;">
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px;">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">Respect their time</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Every screen earns its place. If a step doesn't help close the job, it doesn't ship.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px;">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5z"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">Their data is theirs</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">Documents live on the device first. We never sell data and never lock you in.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px;">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #003FD7; display: flex; align-items: center; justify-content: center;">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+        </div>
+        <h3 style="margin: 18px 0 0; font-size: 18px; font-weight: 700; color: #191C1E;">Look professional</h3>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #64748B;">A polished document wins trust and gets you paid faster. That's the whole point.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MADE IN INDIA BANNER -->
+  <section class="dv-section" style="max-width: 1000px; margin: 0 auto; padding: 72px 32px 0;">
+    <div class="dv-india-banner" style="background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 18px;">
+        <div style="font-size: 40px; line-height: 1;">🇮🇳</div>
+        <div>
+          <div style="font-size: 19px; font-weight: 800; color: #191C1E;">Made in India</div>
+          <p style="margin: 4px 0 0; font-size: 15px; color: #64748B; max-width: 460px;">Designed and built by a small team that knows the realities of running a service business here — UPI, GST, WhatsApp and all.</p>
+        </div>
+      </div>
+      <a href="/cdn-cgi/l/email-protection#c8a0ada4a4a788aca7abadbea7e6a9b8b8" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; background: #EEF2FF; color: #003FD7; font-size: 15px; font-weight: 700; border-radius: 12px; text-decoration: none; transition: background 0.15s;" style-hover="background: #DCE5FF;">Say hello</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="dv-section" style="max-width: 1000px; margin: 0 auto; padding: 72px 32px 0;">
+    <div class="dv-cta-inner" style="background: #003FD7; border-radius: 20px; padding: 56px 32px; text-align: center; position: relative; overflow: hidden;">
+      <div style="position: absolute; width: 420px; height: 420px; border-radius: 99px; background: radial-gradient(circle, rgba(47,90,243,0.6), rgba(47,90,243,0) 70%); top: -160px; right: -120px;"></div>
+      <div style="position: relative; z-index: 1;">
+        <h2 class="dv-h2" style="margin: 0; font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.02em; text-wrap: balance;">Join 500+ businesses already using Docevo</h2>
+        <p style="margin: 14px auto 0; font-size: 17px; color: rgba(255,255,255,0.85); max-width: 460px;">Free for Android. iOS coming soon.</p>
+        <a href="Docevo Download.dc.html" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; margin-top: 28px; background: #fff; color: #003FD7; font-size: 16px; font-weight: 700; border-radius: 12px; text-decoration: none; box-shadow: 0 12px 30px -8px rgba(0,0,0,0.3); transition: transform 0.15s;" style-hover="transform: translateY(-2px);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><line x1="5" y1="21" x2="19" y2="21"/></svg>
+          Download Docevo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #F8F9FB; margin-top: 64px;">
+    <div class="dv-pad-x" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 0;">
+      <div style="border-top: 1px solid #E2E8F0; padding: 28px 0; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13.5px; color: #94A3B8;">© 2026 Docevo. Made in India 🇮🇳 for service businesses.</span>
+        <div style="display: flex; gap: 22px;">
+          <a href="Docevo Landing.dc.html#features" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Features</a>
+          <a href="Docevo Download.dc.html" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Download</a>
+          <a href="/cdn-cgi/l/email-protection#89e1ece5e5e6c9ede6eaecffe6a7e8f9f9" style="font-size: 13.5px; color: #94A3B8; text-decoration: none; transition: color 0.15s;" style-hover="color: #003FD7;">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1000, &quot;height&quot;: 2000 }
+}">
+class Component extends DCLogic {
+  state = { mobileOpen: false };
+  componentDidMount() {
+    this._onScroll = () => {
+      const el = this._nav;
+      if (!el) return;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      el.style.boxShadow = y > 8 ? '0 6px 20px -8px rgba(15,23,42,0.18)' : 'none';
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+  renderVals() {
+    return {
+      setNav: (el) => { this._nav = el; },
+      mobileOpen: this.state.mobileOpen,
+      toggleMenu: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
+      closeMenu: () => this.setState({ mobileOpen: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

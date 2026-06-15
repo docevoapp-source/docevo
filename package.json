@@ -1,6 +1,6 @@
 {
   "name": "docevo",
-  "version": "0.3.2",
+  "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
